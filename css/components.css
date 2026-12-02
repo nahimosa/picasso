@@ -199,6 +199,27 @@
   border-bottom: var(--border-hairline);
 }
 
+.product-card__track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.product-card__track::-webkit-scrollbar {
+  display: none;
+}
+
+.product-card__slide {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  scroll-snap-align: start;
+}
+
 .product-card__media-btn {
   display: block;
   width: 100%;
@@ -207,22 +228,72 @@
 }
 
 .product-card__img {
-  position: absolute;
-  inset: 0;
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.product-card__img--hover {
-  opacity: 0;
-  transition: opacity var(--transition-media);
+.product-card__dots {
+  position: absolute;
+  left: 0.55rem;
+  bottom: 0.55rem;
+  z-index: 3;
+  display: flex;
+  gap: 0.3rem;
 }
 
-@media (hover: hover) {
-  .product-card:hover .product-card__img--hover,
-  .product-card__media-btn:focus-visible .product-card__img--hover {
+.product-card__dot {
+  width: 14px;
+  height: 2px;
+  background-color: rgba(28, 22, 23, 0.28);
+  transition: background-color 220ms ease, transform 220ms ease;
+}
+
+.product-card__dot.is-active {
+  background-color: var(--color-burgundy);
+}
+
+.product-card__view-toggle {
+  position: absolute;
+  right: 0.45rem;
+  bottom: 0.45rem;
+  z-index: 3;
+  padding: 0.22rem 0.45rem;
+  background-color: rgba(253, 251, 249, 0.92);
+  border: var(--border-hairline);
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  min-height: 28px;
+}
+
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .product-card__track {
+    display: block;
+    overflow: hidden;
+  }
+
+  .product-card__slide {
+    position: absolute;
+    inset: 0;
+  }
+
+  .product-card__slide--hover {
+    opacity: 0;
+    transition: opacity 450ms var(--ease-luxury);
+  }
+
+  .product-card:hover .product-card__slide--hover,
+  .product-card__media-btn:focus-visible .product-card__slide--hover {
     opacity: 1;
+  }
+
+  .product-card__dots,
+  .product-card__view-toggle {
+    display: none;
   }
 }
 

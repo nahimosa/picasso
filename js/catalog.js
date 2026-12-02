@@ -16,7 +16,7 @@ const state = {
     availability: 'all',
     sort: 'popular',
   },
-  selectedBundleIds: new Set(['PIC-HUG-001', 'PIC-CAD-001']),
+  selectedBundleIds: new Set(['PIC-HUG-001']),
 };
 
 let onOpenProductModal = () => {};
@@ -172,24 +172,54 @@ function createProductCardMarkup(prod, index = 0) {
           </button>
         </div>
 
+        <div class="product-card__track" data-card-track="${prod.id}">
+          <div class="product-card__slide">
+            <button
+              type="button"
+              class="product-card__media-btn"
+              data-open-product="${prod.id}"
+              aria-label="Ver detalles de ${prod.name}"
+            >
+              <img
+                src="${prod.images.studio}"
+                alt="${prod.name} en plata Ley .925"
+                class="product-card__img"
+                loading="lazy"
+                width="720"
+                height="900"
+              />
+            </button>
+          </div>
+          <div class="product-card__slide product-card__slide--hover">
+            <button
+              type="button"
+              class="product-card__media-btn"
+              data-open-product="${prod.id}"
+              aria-label="Ver ${prod.name} puesta en piel"
+            >
+              <img
+                src="${prod.images.worn}"
+                alt="${prod.name} puesta en piel"
+                class="product-card__img"
+                loading="lazy"
+                width="720"
+                height="900"
+              />
+            </button>
+          </div>
+        </div>
+
+        <div class="product-card__dots" aria-hidden="true">
+          <span class="product-card__dot is-active" data-dot="0"></span>
+          <span class="product-card__dot" data-dot="1"></span>
+        </div>
         <button
           type="button"
-          class="product-card__media-btn"
-          data-open-product="${prod.id}"
-          aria-label="Ver detalles de ${prod.name}"
+          class="product-card__view-toggle"
+          data-slide-toggle="${prod.id}"
+          aria-pressed="false"
         >
-          <img
-            src="${prod.images.studio}"
-            alt="${prod.name} en plata Ley .925"
-            class="product-card__img product-card__img--primary"
-            loading="lazy"
-          />
-          <img
-            src="${prod.images.worn}"
-            alt="${prod.name} puesta en piel"
-            class="product-card__img product-card__img--hover"
-            loading="lazy"
-          />
+          En piel
         </button>
       </div>
 
@@ -229,6 +259,7 @@ export function renderCatalogGrid() {
   countLabel.textContent = `${list.length} ${list.length === 1 ? 'pieza encontrada' : 'piezas encontradas'} · Plata Ley .925`;
 
   if (list.length === 0) {
+    delete grid.dataset.ssr;
     grid.className = '';
     grid.innerHTML = `
       <div class="catalog-empty">
@@ -240,7 +271,7 @@ export function renderCatalogGrid() {
         </p>
         <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center;">
           <button type="button" id="empty-reset-btn" class="btn btn-secondary">Ver todo el catálogo</button>
-          <a href="#pedidos-especiales" class="btn btn-primary">Solicitar pedido especial</a>
+          <a href="#pedidos-especiales" class="btn btn-primary" data-route="pedidos-especiales">Solicitar pedido especial</a>
         </div>
       </div>
     `;
@@ -248,10 +279,39 @@ export function renderCatalogGrid() {
     return;
   }
 
+  const isDefaultState =
+    state.filters.category === 'all' &&
+    state.filters.price === 'all' &&
+    state.filters.style === 'all' &&
+    state.filters.availability === 'all' &&
+    state.filters.sort === 'popular';
+
+  if (grid.dataset.ssr === 'ready' && isDefaultState && grid.children.length === list.length) {
+    delete grid.dataset.ssr;
+    grid.querySelectorAll('[data-wish-toggle]').forEach((btn) => {
+      btn.classList.toggle('is-active', isWishlisted(btn.dataset.wishToggle));
+    });
+    bindCardEvents(grid);
+    onRefreshReveals();
+    return;
+  }
+
+  delete grid.dataset.ssr;
   grid.className = 'catalog-grid';
   grid.innerHTML = list.map((prod, idx) => createProductCardMarkup(prod, idx)).join('');
   bindCardEvents(grid);
   onRefreshReveals();
+}
+
+function syncCardSlideUI(card, activeIndex) {
+  card.querySelectorAll('.product-card__dot').forEach((dot, idx) => {
+    dot.classList.toggle('is-active', idx === activeIndex);
+  });
+  const toggleBtn = card.querySelector('[data-slide-toggle]');
+  if (toggleBtn) {
+    toggleBtn.textContent = activeIndex === 1 ? 'Pieza' : 'En piel';
+    toggleBtn.setAttribute('aria-pressed', String(activeIndex === 1));
+  }
 }
 
 function bindCardEvents(container) {
@@ -276,6 +336,34 @@ function bindCardEvents(container) {
       btn.classList.remove('is-popping');
       void btn.offsetWidth;
       btn.classList.add('is-popping');
+    });
+  });
+
+  container.querySelectorAll('[data-card-track]').forEach((track) => {
+    const card = track.closest('.product-card');
+    if (!card) return;
+    track.addEventListener(
+      'scroll',
+      () => {
+        const w = track.clientWidth || 1;
+        const activeIndex = track.scrollLeft > w * 0.45 ? 1 : 0;
+        syncCardSlideUI(card, activeIndex);
+      },
+      { passive: true }
+    );
+  });
+
+  container.querySelectorAll('[data-slide-toggle]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const card = btn.closest('.product-card');
+      const track = card?.querySelector('[data-card-track]');
+      if (!card || !track) return;
+      const w = track.clientWidth || 1;
+      const current = track.scrollLeft > w * 0.45 ? 1 : 0;
+      const next = current === 0 ? 1 : 0;
+      track.scrollTo({ left: next * w, behavior: 'smooth' });
+      syncCardSlideUI(card, next);
     });
   });
 }
@@ -364,11 +452,11 @@ function renderCuratedBundles() {
       (b) => `
       <article class="bundle-card">
         <div class="bundle-card__media">
-          <img src="${b.image}" alt="${b.name}" loading="lazy" />
+          <img src="${b.image}" alt="${b.name}" loading="lazy" width="640" height="480" />
         </div>
         <div class="bundle-card__body">
           <span class="badge badge--ok" style="align-self: flex-start;">${b.badge}</span>
-          <h4 class="bundle-card__title">${b.name}</h4>
+          <h3 class="bundle-card__title">${b.name}</h3>
           <p style="font-size: 0.75rem; color: var(--color-burgundy); font-weight: 500;">${b.subtitle}</p>
           <p style="font-size: var(--text-xs); color: var(--color-muted);">${b.description}</p>
           <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-top: auto; padding-top: 0.5rem;">
@@ -421,13 +509,28 @@ function renderCustomBundleBuilder() {
     const hasEnoughPieces = selectedProducts.length >= 2;
     addBtn.disabled = !hasEnoughPieces;
 
+    const unlocked = totalMXN >= SITE_CONFIG.freeLocalShippingThresholdMXN;
+    const progressScale = Math.min(
+      1,
+      Math.max(0, totalMXN / SITE_CONFIG.freeLocalShippingThresholdMXN)
+    );
+    const fillEl = document.getElementById('sets-shipping-fill');
+    const meterEl = document.getElementById('sets-shipping-meter');
+    if (fillEl) {
+      fillEl.style.transform = `scaleX(${progressScale.toFixed(4)})`;
+      fillEl.classList.toggle('is-complete', unlocked);
+    }
+    if (meterEl) {
+      meterEl.classList.toggle('is-complete-pop', hasEnoughPieces && unlocked);
+    }
+
     if (!hasEnoughPieces) {
       statusEl.style.color = 'var(--color-muted)';
       statusEl.textContent = 'Selecciona al menos 2 piezas para armar tu set personalizado.';
-    } else if (totalMXN >= SITE_CONFIG.freeLocalShippingThresholdMXN) {
+    } else if (unlocked) {
       statusEl.style.color = 'var(--color-ok)';
       statusEl.textContent =
-        'Set listo: envío local gratuito en Cuernavaca desbloqueado y empaque Burgundy Luxury incluido.';
+        'Set listo: envío local sin costo en Cuernavaca desbloqueado y empaque incluido.';
     } else {
       const missing = SITE_CONFIG.freeLocalShippingThresholdMXN - totalMXN;
       statusEl.style.color = 'var(--color-muted)';

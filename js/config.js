@@ -73,12 +73,16 @@ export const SITE_CONFIG = {
     'Pedidos Taxco con 50% anticipo · SLA < 2 h',
   ],
 
-  // Claves de persistencia localStorage
+  // Endpoint opcional para webhooks de CRM / automatización (si queda vacío usa persistencia local + concierge)
+  crmWebhookUrl: '',
+
+  // Claves de persistencia localStorage / sessionStorage
   storageKeys: {
     cart: 'picasso_cart_v1',
     wishlist: 'picasso_wishlist_v1',
     crmClub: 'picasso_crm_club_v1',
     analytics: 'picasso_analytics_log_v1',
+    introSeen: 'picasso_intro_seen',
   },
 };
 

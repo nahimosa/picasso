@@ -1,34 +1,29 @@
 /* ==========================================================================
-   JOYERÍA PICASSO — COREOGRAFÍA DE ANIMACIONES EDITORIALES (Alta Joyería)
-   Sobrio, fluido, cero brillos neón, respeto estricto a prefers-reduced-motion
+   JOYERÍA PICASSO — SISTEMA DE ANIMACIONES EDITORIALES (GPU-ONLY)
+   Únicamente transform, opacity y clip-path. Respeto total a reduced-motion.
    ========================================================================== */
 
 /* 1. Barra de progreso de lectura bajo el header */
 .scroll-progress {
   position: fixed;
-  top: calc(var(--header-height) + var(--announcement-height));
+  top: 0;
   left: 0;
   width: 100%;
   height: 2px;
-  background-color: transparent;
-  z-index: calc(var(--z-header) - 1);
+  z-index: calc(var(--z-header) + 1);
   pointer-events: none;
-}
-
-.site-header.is-scrolled ~ .scroll-progress,
-.scroll-progress.is-pinned {
-  top: var(--header-height);
 }
 
 .scroll-progress__bar {
   height: 100%;
-  width: 0%;
+  width: 100%;
   background-color: var(--color-burgundy);
   transform-origin: left center;
-  transition: width 80ms linear;
+  transform: scaleX(0);
+  transition: transform 60ms linear;
 }
 
-/* 2. Cortina inicial de firma (Preloader rápido 650ms) */
+/* 2. Splash / Cortina de Entrada en 3 Fases (0ms - 1450ms) */
 .site-preloader {
   position: fixed;
   inset: 0;
@@ -38,100 +33,131 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.85rem;
+  gap: 0.9rem;
+  opacity: 1;
+  transform: scale(1);
   transition:
-    transform 560ms cubic-bezier(0.76, 0, 0.24, 1),
-    opacity 420ms ease;
+    opacity 900ms var(--ease-luxury),
+    transform 900ms var(--ease-luxury),
+    backdrop-filter 900ms var(--ease-luxury);
 }
 
-.site-preloader.is-done {
-  transform: translateY(-100%);
+.site-preloader.is-fast {
+  transition-duration: 350ms;
+}
+
+.site-preloader.is-dissolving {
   opacity: 0;
+  transform: scale(1.03);
   pointer-events: none;
+}
+
+.site-preloader.is-removed {
+  visibility: hidden;
+  display: none;
 }
 
 .site-preloader__mark {
   width: 68px;
   height: 68px;
-  animation: preloaderMarkIn 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: splashEmblemIn 450ms var(--ease-luxury) forwards;
 }
 
 .site-preloader__wordmark {
   font-family: var(--font-display);
-  font-size: 1.5rem;
-  letter-spacing: 0.28em;
-  text-indent: 0.28em;
+  font-size: 1.45rem;
+  font-weight: 600;
   color: var(--color-burgundy);
+  letter-spacing: 0.22em;
+  text-indent: 0.22em;
   opacity: 0;
-  animation: heroFadeUp 480ms 120ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transform: translateY(10px);
+  animation: splashWordmarkIn 450ms var(--ease-luxury) forwards;
 }
 
 .site-preloader__line {
   width: 180px;
   height: 1px;
-  background-color: var(--color-beige);
-  position: relative;
-  overflow: hidden;
-}
-
-.site-preloader__line::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-color: var(--color-burgundy);
+  background-color: #5a1a26;
   transform: scaleX(0);
-  transform-origin: left center;
-  animation: preloaderProgress 550ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transform-origin: center center;
+  animation: splashLineCenter 450ms var(--ease-luxury) forwards;
 }
 
-@keyframes preloaderMarkIn {
-  from {
-    opacity: 0;
-    transform: scale(0.92);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
+.site-preloader.is-fast .site-preloader__mark,
+.site-preloader.is-fast .site-preloader__wordmark,
+.site-preloader.is-fast .site-preloader__line {
+  animation-duration: 180ms;
 }
 
-@keyframes preloaderProgress {
-  to {
-    transform: scaleX(1);
-  }
-}
-
-/* 3. Transición entre secciones principales (Router de vistas) */
-.view-section[hidden] {
-  display: none !important;
-}
-
-.view-section.is-active {
-  animation: viewEnter 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@keyframes viewEnter {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
+@keyframes splashEmblemIn {
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
 
-/* 4. Hero Editorial Multi-Slide + Ken Burns suave */
-@keyframes kenBurnsSlow {
+@keyframes splashWordmarkIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    letter-spacing: 0.32em;
+    text-indent: 0.32em;
+  }
+}
+
+@keyframes splashLineCenter {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* 3. Solapamiento del Hero tras el Splash + Cascada Stagger 110ms */
+.hero-slide__bg img {
+  transform: scale(1.07);
+  transition: transform 900ms var(--ease-luxury);
+}
+
+.hero-slide__scrim {
+  opacity: 0.56;
+  transition: opacity 900ms var(--ease-luxury);
+}
+
+.hero.hero-entrance-ready .hero-slide.is-active .hero-slide__scrim {
+  opacity: 0.36;
+}
+
+.hero.hero-entrance-ready .hero-slide.is-active .hero-slide__bg img {
+  transform: scale(1);
+  animation: kenBurnsHero 7s linear infinite alternate;
+}
+
+.hero.is-paused .hero-slide.is-active .hero-slide__bg img {
+  animation-play-state: paused;
+}
+
+@keyframes kenBurnsHero {
   0% {
     transform: scale(1) translate3d(0, 0, 0);
   }
   100% {
-    transform: scale(1.065) translate3d(-0.8%, -0.8%, 0);
+    transform: scale(1.06) translate3d(-0.75%, -0.5%, 0);
   }
 }
 
-@keyframes heroFadeUp {
+.hero-stagger {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.hero.hero-entrance-ready .hero-slide.is-active .hero-stagger {
+  animation: heroCascadeIn 680ms var(--ease-luxury) both;
+  animation-delay: var(--stagger-delay, 0ms);
+}
+
+@keyframes heroCascadeIn {
   from {
     opacity: 0;
     transform: translateY(18px);
@@ -142,51 +168,82 @@
   }
 }
 
-.hero-slide.is-active .hero__img {
-  animation: kenBurnsSlow 9s ease-out forwards;
+/* 4. Transiciones de Vistas */
+.view-section[hidden] {
+  display: none !important;
 }
 
-.hero-slide.is-active .hero__eyebrow-anim {
-  animation: heroFadeUp 560ms 60ms cubic-bezier(0.22, 1, 0.36, 1) both;
+.view-section.is-active {
+  animation: viewFadeSlide 420ms var(--ease-luxury) both;
 }
 
-.hero-slide.is-active .hero__title-anim {
-  animation: heroFadeUp 640ms 160ms cubic-bezier(0.22, 1, 0.36, 1) both;
+@keyframes viewFadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.hero-slide.is-active .hero__sub-anim {
-  animation: heroFadeUp 640ms 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+/* 5. Velo que se ilumina al Scroll (Editorial Bands & Lookbook) */
+[data-veil-section] .editorial-band__img {
+  transform: scale(1.05);
+  transition: transform 850ms var(--ease-luxury);
 }
 
-.hero-slide.is-active .hero__cta-anim {
-  animation: heroFadeUp 640ms 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+[data-veil-section] .editorial-band__veil {
+  opacity: 0.42;
+  transition: opacity 750ms var(--ease-veil);
 }
 
-/* 5. Revelado por Scroll (IntersectionObserver) */
+[data-veil-section] .editorial-band__copy {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 700ms var(--ease-luxury),
+    transform 700ms var(--ease-luxury);
+}
+
+[data-veil-section].is-veil-lifted .editorial-band__img {
+  transform: scale(1);
+}
+
+[data-veil-section].is-veil-lifted .editorial-band__veil {
+  opacity: 0.12;
+}
+
+[data-veil-section].is-veil-lifted .editorial-band__copy {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 6. Revelado al Scroll (GPU-only) */
 [data-reveal] {
   opacity: 0;
   transform: translateY(22px);
   transition:
-    opacity 680ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 680ms var(--ease-luxury),
+    transform 680ms var(--ease-luxury);
   transition-delay: var(--reveal-delay, 0ms);
-  will-change: opacity, transform;
 }
 
 [data-reveal='curtain'] {
-  transform: scale(1.03);
+  transform: translateY(24px) scale(1.03);
   clip-path: inset(8% 0 8% 0);
   transition:
-    opacity 720ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 820ms cubic-bezier(0.22, 1, 0.36, 1),
-    clip-path 780ms cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 720ms var(--ease-luxury),
+    transform 760ms var(--ease-luxury),
+    clip-path 760ms var(--ease-luxury);
 }
 
 [data-reveal='line'] {
   transform: scaleX(0);
   transform-origin: left center;
   opacity: 1;
-  transition: transform 760ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 740ms var(--ease-luxury);
 }
 
 [data-reveal].is-revealed {
@@ -199,41 +256,59 @@
   transform: scaleX(1);
 }
 
-/* 6. Micro-interacciones táctiles y botones con barrido sólido */
-.btn-primary,
-.btn-outline-burgundy {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-}
-
-.btn-primary::before,
-.btn-outline-burgundy::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-color: var(--color-burgundy-deep);
-  transform: translateX(-101%);
-  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
-  z-index: -1;
-}
-
-.btn-outline-burgundy::before {
-  background-color: var(--color-burgundy);
-}
-
-@media (hover: hover) {
-  .btn-primary:hover::before,
-  .btn-outline-burgundy:hover::before {
-    transform: translateX(0);
+/* 7. Micro-interacciones de iconos, botones y barra de progreso envío gratis */
+@keyframes heartPop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.18);
+  }
+  100% {
+    transform: scale(1);
   }
 }
 
-.btn:active {
-  transform: scale(0.985);
+@keyframes bagPulse {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.24);
+  }
+  100% {
+    transform: scale(1);
+  }
 }
 
-/* 7. Rotación sutil artesanal del sol Picasso */
+.is-popping svg {
+  animation: heartPop 360ms var(--ease-luxury);
+}
+
+.icon-btn__count.is-pulsing {
+  animation: bagPulse 380ms var(--ease-luxury);
+}
+
+.shipping-meter__fill {
+  height: 100%;
+  width: 100%;
+  background-color: var(--color-burgundy);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition:
+    transform 420ms var(--ease-luxury),
+    background-color 300ms ease;
+}
+
+.shipping-meter__fill.is-complete {
+  background-color: var(--color-ok);
+}
+
+.shipping-meter.is-complete-pop {
+  animation: bagPulse 420ms var(--ease-luxury);
+}
+
+/* Rotación sutil del sol Picasso */
 @keyframes sunSpinSlow {
   from {
     transform: rotate(0deg);
@@ -247,68 +322,100 @@
   animation: sunSpinSlow 36s linear infinite;
 }
 
-/* 8. Pulso en bolsa y favoritos */
-@keyframes heartPop {
-  0% {
-    transform: scale(1);
+/* 8. Reglas específicas por capacidad de dispositivo (PC vs Celular) */
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary,
+  .btn-outline-burgundy {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
   }
-  45% {
-    transform: scale(1.28);
-  }
-  100% {
-    transform: scale(1);
-  }
-}
 
-@keyframes bagPulse {
-  0% {
-    transform: scale(1);
+  .btn-primary::before,
+  .btn-outline-burgundy::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: var(--color-burgundy-deep);
+    transform: translateX(-101%);
+    transition: transform 300ms var(--ease-luxury);
+    z-index: -1;
   }
-  40% {
-    transform: scale(1.25);
+
+  .btn-outline-burgundy::before {
+    background-color: var(--color-burgundy);
   }
-  100% {
-    transform: scale(1);
+
+  .btn-primary:hover::before,
+  .btn-outline-burgundy:hover::before {
+    transform: translateX(0);
   }
-}
 
-.is-popping svg {
-  animation: heartPop 360ms cubic-bezier(0.22, 1, 0.36, 1);
-}
+  .product-card {
+    transition:
+      border-color 240ms var(--ease-veil),
+      transform 420ms var(--ease-luxury);
+  }
 
-.icon-btn__count.is-pulsing {
-  animation: bagPulse 380ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* 9. Transición de tarjetas de catálogo y lookbook */
-.product-card {
-  transition: border-color 240ms ease, transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@media (hover: hover) {
   .product-card:hover {
     border-color: var(--color-burgundy);
-    transform: translateY(-3px);
+    transform: translateY(-4px);
   }
 }
 
-/* 10. Respeto estricto a accesibilidad */
-@media (prefers-reduced-motion: reduce) {
-  .site-preloader,
-  .scroll-progress,
-  .editorial-sun-spin {
-    animation: none !important;
-    transition: none !important;
+@media (hover: none) and (pointer: coarse) {
+  .btn:active,
+  .category-card:active,
+  .lookbook-tile:active,
+  .pandora-cat-item:active {
+    transform: scale(0.975);
+    transition: transform 120ms ease;
   }
 
-  [data-reveal] {
+  .btn,
+  button,
+  a {
+    touch-action: manipulation;
+  }
+
+  /* Fluidez en gama media móvil: sin filtros pesados múltiples */
+  .site-header.is-revealed-up {
+    backdrop-filter: none;
+    background-color: rgba(248, 243, 238, 0.97);
+  }
+}
+
+/* 9. Accesibilidad: prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .site-preloader {
+    transition: opacity 200ms linear;
+  }
+
+  .site-preloader.is-dissolving {
+    transform: none;
+  }
+
+  .site-preloader__mark,
+  .site-preloader__wordmark,
+  .site-preloader__line,
+  .hero-stagger,
+  .editorial-sun-spin,
+  .hero.hero-entrance-ready .hero-slide.is-active .hero-slide__bg img {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  [data-reveal],
+  [data-veil-section] .editorial-band__img,
+  [data-veil-section] .editorial-band__copy {
     opacity: 1 !important;
     transform: none !important;
     clip-path: none !important;
     transition: none !important;
   }
 
-  .hero-slide.is-active .hero__img {
-    animation: none !important;
+  [data-veil-section] .editorial-band__veil {
+    opacity: 0.16 !important;
   }
 }

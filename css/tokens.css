@@ -69,11 +69,17 @@
   --logo-min-header: 120px;
   --logo-min-signature: 180px;
 
-  /* Transiciones Sobrias */
-  --ease-editorial: cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  --transition-fast: 180ms var(--ease-editorial);
-  --transition-media: 300ms ease;
-  --transition-drawer: 320ms var(--ease-editorial);
+  /* Transiciones y Curvas Editoriales Globales */
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-veil: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-subtle: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-editorial: var(--ease-luxury);
+  --transition-fast: 200ms var(--ease-luxury);
+  --transition-media: 450ms var(--ease-luxury);
+  --transition-drawer: 420ms var(--ease-luxury);
+
+  /* Superficie neutra para tarjetas editoriales */
+  --color-editorial-card: #f6f5f3;
 
   /* Z-Index Estructurado */
   --z-base: 1;

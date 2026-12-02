@@ -259,10 +259,14 @@ export function renderCartDrawer() {
     return;
   }
 
-  const progressPct = Math.min(
-    100,
-    Math.round((snapshot.subtotalMXN / SITE_CONFIG.freeLocalShippingThresholdMXN) * 100)
+  const progressScale = Math.min(
+    1,
+    Math.max(0, snapshot.subtotalMXN / SITE_CONFIG.freeLocalShippingThresholdMXN)
   );
+  const prevScale = Number(bodyEl.dataset.shippingScale || 0);
+  const justUnlocked = snapshot.freeShippingUnlocked && prevScale < 1;
+  bodyEl.dataset.shippingScale = progressScale.toFixed(4);
+
   const meterMessage = snapshot.freeShippingUnlocked
     ? 'Envío local sin costo en Cuernavaca desbloqueado.'
     : `Te faltan <strong>${formatMXN(snapshot.amountToFreeShipping)}</strong> para envío local sin costo a domicilio en Cuernavaca (puntos públicos siempre sin costo).`;
@@ -319,15 +323,25 @@ export function renderCartDrawer() {
     : '';
 
   bodyEl.innerHTML = `
-    <div class="shipping-meter">
+    <div class="shipping-meter ${justUnlocked ? 'is-complete-pop' : ''}">
       <p class="shipping-meter__text">${meterMessage}</p>
       <div class="shipping-meter__track">
-        <div class="shipping-meter__fill" style="width: ${progressPct}%"></div>
+        <div
+          class="shipping-meter__fill ${snapshot.freeShippingUnlocked ? 'is-complete' : ''}"
+          style="transform: scaleX(${prevScale.toFixed(4)})"
+        ></div>
       </div>
     </div>
     <div>${itemsHtml}</div>
     ${upsellHtml}
   `;
+
+  requestAnimationFrame(() => {
+    const fillEl = bodyEl.querySelector('.shipping-meter__fill');
+    if (fillEl) {
+      fillEl.style.transform = `scaleX(${progressScale.toFixed(4)})`;
+    }
+  });
 
   footerEl.innerHTML = `
     <div style="display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 0.85rem;">
@@ -344,7 +358,7 @@ export function renderCartDrawer() {
           : ''
       }
       <p style="font-size: 0.7rem; color: var(--color-muted);">
-        Incluye estuche Burgundy Luxury y tarjeta de autenticidad .925. Precios con IVA incluido.
+        Incluye estuche rígido de presentación y tarjeta de autenticidad .925. Precios con IVA incluido.
       </p>
     </div>
     <button type="button" id="proceed-checkout-btn" class="btn btn-primary btn--full">
