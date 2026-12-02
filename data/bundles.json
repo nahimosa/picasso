@@ -1,0 +1,41 @@
+[
+  {
+    "id": "SET-ESENCIAL",
+    "name": "Set Esencial Diario",
+    "subtitle": "Huggies Sol Minimalista + Cadena Fina Veneciana",
+    "productIds": ["PIC-HUG-001", "PIC-CAD-001"],
+    "bundlePriceMXN": 1040,
+    "individualSumMXN": 1100,
+    "savingsMXN": 60,
+    "freeLocalShipping": true,
+    "badge": "Envío local gratis en Cuernavaca",
+    "image": "assets/img/products/pic-con-001-studio.webp",
+    "description": "Dos básicos arquitectónicos en plata Ley .925 que mantienen nuestro margen justo e incluyen estuche Burgundy Luxury y envío local sin costo."
+  },
+  {
+    "id": "SET-REGALO-CUERNAVACA",
+    "name": "Set Regalo Significativo",
+    "subtitle": "Cadena Fina Veneciana + Dije Corazón Esculpido",
+    "productIds": ["PIC-CAD-001", "PIC-DIJ-001"],
+    "bundlePriceMXN": 980,
+    "individualSumMXN": 1030,
+    "savingsMXN": 50,
+    "freeLocalShipping": true,
+    "badge": "Listo para obsequio · Envío gratis",
+    "image": "assets/img/packaging/estuche-burgundy.webp",
+    "description": "Presentación lista para aniversario o cumpleaños en estuche rígido Burgundy Luxury con tarjeta de autenticidad."
+  },
+  {
+    "id": "SET-MANO-MINIMAL",
+    "name": "Set Mano & Pulso Minimal",
+    "subtitle": "Anillo Banda Lisa + Pulsera Eslabón Fino",
+    "productIds": ["PIC-ANI-001", "PIC-PUL-001"],
+    "bundlePriceMXN": 1000,
+    "individualSumMXN": 1050,
+    "savingsMXN": 50,
+    "freeLocalShipping": true,
+    "badge": "Composición cotidiana · Envío gratis",
+    "image": "assets/img/products/worn-hand.webp",
+    "description": "Conjunto ligero pensado para uso diario en oficina o fin de semana sin pérdida de brillo."
+  }
+]

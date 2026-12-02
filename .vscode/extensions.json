@@ -1,0 +1,8 @@
+{
+  "recommendations": [
+    "ritwickdey.liveserver",
+    "esbenp.prettier-vscode",
+    "jock.svg",
+    "dbaeumer.vscode-eslint"
+  ]
+}

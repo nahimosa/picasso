@@ -1,0 +1,29 @@
+[
+  {
+    "id": "REV-01",
+    "clientName": "Valeria M.",
+    "zone": "Vista Hermosa, Cuernavaca",
+    "piecePurchased": "Huggies Sol Minimalista · Ley .925",
+    "quote": "Llevo cuatro meses usándolos a diario y no perdieron el brillo ni me irritaron la piel. La entrega en Plaza Averanda fue puntual y el estuche se siente de boutique.",
+    "image": "assets/img/reviews/review-1.webp",
+    "verifiedHandle": "Clienta verificada · Instagram"
+  },
+  {
+    "id": "REV-02",
+    "clientName": "Camila R.",
+    "zone": "Lomas de Cortés, Cuernavaca",
+    "piecePurchased": "Anillo Banda Lisa + Pulsera Eslabón Fino",
+    "quote": "Tenía duda por el tamaño de mi anillo y por WhatsApp me asesoraron en menos de una hora con el gramaje exacto y la ficha técnica.",
+    "image": "assets/img/reviews/review-2.webp",
+    "verifiedHandle": "Clienta verificada · WhatsApp Business"
+  },
+  {
+    "id": "REV-03",
+    "clientName": "Alejandro T.",
+    "zone": "Jiutepec, Morelos",
+    "piecePurchased": "Set Regalo Significativo (Cadena + Dije)",
+    "quote": "Lo pedí para nuestro aniversario. El empaque Burgundy Luxury con la tarjeta .925 hizo que el regalo se viera impecable sin tener que envolver nada extra.",
+    "image": "assets/img/reviews/review-3.webp",
+    "verifiedHandle": "Cliente verificado · Compra por transferencia SPEI"
+  }
+]

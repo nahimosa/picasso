@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 212" width="360" height="212" role="img" aria-label="Firma Completa Joyería Picasso - Joyería de Plata .925">
+  <!-- Isotipo P en arco circular -->
+  <g transform="translate(120 6)">
+    <path d="M 24 94 A 49 49 0 1 1 96 94" fill="none" stroke="#5A0F1A" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M 41 31 L 62 31 C 76.5 31 85 38.5 85 50 C 85 61.5 76.2 68.5 62.5 68.5 L 53.5 68.5 L 53.5 86 C 53.5 89 55 90.5 59.5 90.5 L 61.5 90.5 L 61.5 92.5 L 41 92.5 L 41 90.5 L 43 90.5 C 47 90.5 48.2 89 48.2 86 L 48.2 37.5 C 48.2 34.5 47 33 43 33 L 41 33 Z M 53.5 34.5 L 53.5 65 L 61.8 65 C 72.2 65 78.6 59.5 78.6 49.8 C 78.6 40.2 72.2 34.5 61.8 34.5 Z" fill="#5A0F1A"/>
+  </g>
+  <!-- Wordmark PICASSO -->
+  <text
+    x="180"
+    y="138"
+    text-anchor="middle"
+    fill="#5A0F1A"
+    font-family="Cinzel, Georgia, 'Times New Roman', serif"
+    font-size="35"
+    font-weight="600"
+    letter-spacing="4.5"
+  >PICASSO</text>
+  <!-- Sol estilizado y líneas laterales -->
+  <polygon points="22,166 156,165.3 156,166.7" fill="#5A0F1A"/>
+  <polygon points="338,166 204,165.3 204,166.7" fill="#5A0F1A"/>
+  <g transform="translate(180 166)" fill="none" stroke="#5A0F1A" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="0" cy="0" r="6.5"/>
+    <path d="M 0,-6.5 C -1,-10.5 1,-13.5 0,-16.5 C 1.4,-12.5 2,-10 0,-6.5"/>
+    <path d="M 0,6.5 C 1,10.5 -1,13.5 0,16.5 C -1.4,12.5 -2,10 0,6.5"/>
+    <path d="M 6.5,0 C 10.5,-1 13.5,1 16.5,0 C 12.5,1.4 10,2 6.5,0"/>
+    <path d="M -6.5,0 C -10.5,1 -13.5,-1 -16.5,0 C -12.5,-1.4 -10,-2 -6.5,0"/>
+    <path d="M 4.6,-4.6 L 11.8,-11.8 M -4.6,4.6 L -11.8,11.8 M 4.6,4.6 L 11.8,11.8 M -4.6,-4.6 L -11.8,-11.8"/>
+    <path d="M 2.5,-6 L 5.4,-13 M 6,-2.5 L 13,-5.4 M 6,2.5 L 13,5.4 M 2.5,6 L 5.4,13 M -2.5,6 L -5.4,13 M -6,2.5 L -13,5.4 M -6,-2.5 L -13,-5.4 M -2.5,-6 L -5.4,-13"/>
+  </g>
+  <!-- Descriptor oficial -->
+  <text
+    x="180"
+    y="197"
+    text-anchor="middle"
+    fill="#5A0F1A"
+    font-family="Montserrat, Arial, sans-serif"
+    font-size="11.5"
+    font-weight="500"
+    letter-spacing="2.6"
+  >JOYERIA DE PLATA .925</text>
+</svg>
