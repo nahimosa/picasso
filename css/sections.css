@@ -73,8 +73,24 @@
   position: absolute;
   inset: 0;
   z-index: 1;
-  background-color: #1c1617;
+  background: linear-gradient(
+    95deg,
+    rgba(28, 22, 23, 0.92) 0%,
+    rgba(28, 22, 23, 0.68) 46%,
+    rgba(28, 22, 23, 0.14) 100%
+  );
   pointer-events: none;
+}
+
+@media (max-width: 1023px) {
+  .hero-slide__scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(28, 22, 23, 0.18) 0%,
+      rgba(28, 22, 23, 0.52) 48%,
+      rgba(28, 22, 23, 0.88) 100%
+    );
+  }
 }
 
 .hero-slide__content {
@@ -329,8 +345,8 @@
 
 .editorial-band__card {
   max-width: 54ch;
-  background-color: rgba(28, 22, 23, 0.56);
-  border: 1px solid rgba(248, 243, 238, 0.25);
+  background-color: rgba(28, 22, 23, 0.74);
+  border: 1px solid rgba(248, 243, 238, 0.28);
   padding: clamp(1.35rem, 3vw, 2.25rem);
 }
 

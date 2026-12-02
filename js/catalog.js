@@ -184,7 +184,8 @@ function createProductCardMarkup(prod, index = 0) {
                 src="${prod.images.studio}"
                 alt="${prod.name} en plata Ley .925"
                 class="product-card__img"
-                loading="lazy"
+                loading="eager"
+                decoding="async"
                 width="720"
                 height="900"
               />
@@ -201,7 +202,8 @@ function createProductCardMarkup(prod, index = 0) {
                 src="${prod.images.worn}"
                 alt="${prod.name} puesta en piel"
                 class="product-card__img"
-                loading="lazy"
+                loading="${index < 6 ? 'eager' : 'lazy'}"
+                decoding="async"
                 width="720"
                 height="900"
               />

@@ -121,12 +121,12 @@
 }
 
 .hero-slide__scrim {
-  opacity: 0.56;
+  opacity: 0.95;
   transition: opacity 900ms var(--ease-luxury);
 }
 
 .hero.hero-entrance-ready .hero-slide.is-active .hero-slide__scrim {
-  opacity: 0.36;
+  opacity: 0.82;
 }
 
 .hero.hero-entrance-ready .hero-slide.is-active .hero-slide__bg img {
@@ -244,6 +244,12 @@
   transform-origin: left center;
   opacity: 1;
   transition: transform 740ms var(--ease-luxury);
+}
+
+/* Tarjetas del catálogo siempre visibles desde el primer cuadro sin quedarse ocultas */
+.catalog-grid [data-reveal] {
+  opacity: 1;
+  transform: none;
 }
 
 [data-reveal].is-revealed {
