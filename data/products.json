@@ -19,9 +19,9 @@
     "isNew": true,
     "bundleEligible": true,
     "images": {
-      "studio": "assets/img/products/pic-hug-001-studio.webp",
-      "worn": "assets/img/products/worn-ear.webp",
-      "stamp925": "assets/img/products/taxco-stamp-925.webp"
+      "studio": "assets/img/products/pic-hug-001-studio.webp?v=20261202",
+      "worn": "assets/img/products/worn-ear.webp?v=20261202",
+      "stamp925": "assets/img/products/taxco-stamp-925.webp?v=20261202"
     },
     "mercadoPagoLink": "https://link.mercadopago.com.mx/",
     "careNotes": "Guardar en su estuche Burgundy Luxury alejado de perfumes y humedad.",
@@ -48,9 +48,9 @@
     "isNew": false,
     "bundleEligible": true,
     "images": {
-      "studio": "assets/img/products/pic-hug-002-studio.webp",
-      "worn": "assets/img/products/worn-ear-detail.webp",
-      "stamp925": "assets/img/products/taxco-stamp-925.webp"
+      "studio": "assets/img/products/pic-hug-002-studio.webp?v=20261202",
+      "worn": "assets/img/products/worn-ear-detail.webp?v=20261202",
+      "stamp925": "assets/img/products/taxco-stamp-925.webp?v=20261202"
     },
     "mercadoPagoLink": "https://link.mercadopago.com.mx/",
     "careNotes": "Limpiar suavemente con paño de microfibra seco después de usar.",
@@ -77,9 +77,9 @@
     "isNew": true,
     "bundleEligible": true,
     "images": {
-      "studio": "assets/img/products/pic-cad-001-studio.webp",
-      "worn": "assets/img/products/worn-neck.webp",
-      "stamp925": "assets/img/products/taxco-stamp-925.webp"
+      "studio": "assets/img/products/pic-cad-001-studio.webp?v=20261202",
+      "worn": "assets/img/products/worn-neck.webp?v=20261202",
+      "stamp925": "assets/img/products/taxco-stamp-925.webp?v=20261202"
     },
     "mercadoPagoLink": "https://link.mercadopago.com.mx/",
     "careNotes": "Abrochar la cadena antes de guardarla en el estuche para evitar nudos.",
@@ -106,9 +106,9 @@
     "isNew": true,
     "bundleEligible": true,
     "images": {
-      "studio": "assets/img/products/pic-cad-002-studio.webp",
-      "worn": "assets/img/products/worn-neck.webp",
-      "stamp925": "assets/img/products/taxco-stamp-925.webp"
+      "studio": "assets/img/products/pic-cad-002-studio.webp?v=20261202",
+      "worn": "assets/img/products/worn-neck.webp?v=20261202",
+      "stamp925": "assets/img/products/taxco-stamp-925.webp?v=20261202"
     },
     "mercadoPagoLink": "https://link.mercadopago.com.mx/",
     "careNotes": "Evitar contacto directo con cremas corporales y agua clorada de alberca.",
@@ -135,9 +135,9 @@
     "isNew": false,
     "bundleEligible": true,
     "images": {
-      "studio": "assets/img/products/pic-ani-001-studio.webp",
-      "worn": "assets/img/products/worn-hand.webp",
-      "stamp925": "assets/img/products/taxco-stamp-925.webp"
+      "studio": "assets/img/products/pic-ani-001-studio.webp?v=20261202",
+      "worn": "assets/img/products/worn-hand.webp?v=20261202",
+      "stamp925": "assets/img/products/taxco-stamp-925.webp?v=20261202"
     },
     "mercadoPagoLink": "https://link.mercadopago.com.mx/",
     "careNotes": "Retirar antes de usar gel antibacterial o productos químicos domésticos.",
@@ -164,9 +164,9 @@
     "isNew": true,
     "bundleEligible": true,
     "images": {
-      "studio": "assets/img/products/pic-ani-002-studio.webp",
-      "worn": "assets/img/products/worn-hand.webp",
-      "stamp925": "assets/img/products/taxco-stamp-925.webp"
+      "studio": "assets/img/products/pic-ani-002-studio.webp?v=20261202",
+      "worn": "assets/img/products/worn-hand.webp?v=20261202",
+      "stamp925": "assets/img/products/taxco-stamp-925.webp?v=20261202"
     },
     "mercadoPagoLink": "https://link.mercadopago.com.mx/",
     "careNotes": "Secar completamente después de lavar las manos para conservar el brillo espejo.",
@@ -193,9 +193,9 @@
     "isNew": false,
     "bundleEligible": false,
     "images": {
-      "studio": "assets/img/products/pic-ani-003-studio.webp",
-      "worn": "assets/img/products/worn-hand.webp",
-      "stamp925": "assets/img/products/taxco-stamp-925.webp"
+      "studio": "assets/img/products/pic-ani-003-studio.webp?v=20261202",
+      "worn": "assets/img/products/worn-hand.webp?v=20261202",
+      "stamp925": "assets/img/products/taxco-stamp-925.webp?v=20261202"
     },
     "mercadoPagoLink": "https://link.mercadopago.com.mx/",
     "careNotes": "Limpiar exclusivamente con paño suave para no aflojar el engaste pavé.",
@@ -222,9 +222,9 @@
     "isNew": false,
     "bundleEligible": true,
     "images": {
-      "studio": "assets/img/products/pic-pul-001-studio.webp",
-      "worn": "assets/img/products/worn-wrist.webp",
-      "stamp925": "assets/img/products/taxco-stamp-925.webp"
+      "studio": "assets/img/products/pic-pul-001-studio.webp?v=20261202",
+      "worn": "assets/img/products/worn-wrist.webp?v=20261202",
+      "stamp925": "assets/img/products/taxco-stamp-925.webp?v=20261202"
     },
     "mercadoPagoLink": "https://link.mercadopago.com.mx/",
     "careNotes": "Guardar extendida dentro de la bolsa o compartimento del estuche.",
@@ -251,9 +251,9 @@
     "isNew": true,
     "bundleEligible": false,
     "images": {
-      "studio": "assets/img/products/pic-pul-002-studio.webp",
-      "worn": "assets/img/products/worn-hand.webp",
-      "stamp925": "assets/img/products/taxco-stamp-925.webp"
+      "studio": "assets/img/products/pic-pul-002-studio.webp?v=20261202",
+      "worn": "assets/img/products/worn-hand.webp?v=20261202",
+      "stamp925": "assets/img/products/taxco-stamp-925.webp?v=20261202"
     },
     "mercadoPagoLink": "https://link.mercadopago.com.mx/",
     "careNotes": "Ajustar suavemente una sola vez sin doblar repetidamente los extremos.",
@@ -280,9 +280,9 @@
     "isNew": false,
     "bundleEligible": true,
     "images": {
-      "studio": "assets/img/products/pic-dij-001-studio.webp",
-      "worn": "assets/img/products/packaging-thumb.webp",
-      "stamp925": "assets/img/products/taxco-stamp-925.webp"
+      "studio": "assets/img/products/pic-dij-001-studio.webp?v=20261202",
+      "worn": "assets/img/products/packaging-thumb.webp?v=20261202",
+      "stamp925": "assets/img/products/taxco-stamp-925.webp?v=20261202"
     },
     "mercadoPagoLink": "https://link.mercadopago.com.mx/",
     "careNotes": "Compatible con cadenas finas Picasso de hasta 2 mm de grosor.",
@@ -309,9 +309,9 @@
     "isNew": true,
     "bundleEligible": true,
     "images": {
-      "studio": "assets/img/products/pic-dij-002-studio.webp",
-      "worn": "assets/img/products/worn-neck.webp",
-      "stamp925": "assets/img/products/taxco-stamp-925.webp"
+      "studio": "assets/img/products/pic-dij-002-studio.webp?v=20261202",
+      "worn": "assets/img/products/worn-neck.webp?v=20261202",
+      "stamp925": "assets/img/products/taxco-stamp-925.webp?v=20261202"
     },
     "mercadoPagoLink": "https://link.mercadopago.com.mx/",
     "careNotes": "Usar únicamente paño suave seco; no emplear líquidos abrasivos sobre el grabado.",
@@ -338,9 +338,9 @@
     "isNew": true,
     "bundleEligible": false,
     "images": {
-      "studio": "assets/img/products/pic-con-001-studio.webp",
-      "worn": "assets/img/products/worn-set.webp",
-      "stamp925": "assets/img/products/taxco-stamp-925.webp"
+      "studio": "assets/img/products/pic-con-001-studio.webp?v=20261202",
+      "worn": "assets/img/products/worn-set.webp?v=20261202",
+      "stamp925": "assets/img/products/taxco-stamp-925.webp?v=20261202"
     },
     "mercadoPagoLink": "https://link.mercadopago.com.mx/",
     "careNotes": "Incluye estuche rígido Burgundy Luxury doble, tarjeta de autenticidad y guía de cuidados.",

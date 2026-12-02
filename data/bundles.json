@@ -9,7 +9,7 @@
     "savingsMXN": 60,
     "freeLocalShipping": true,
     "badge": "Envío local gratis en Cuernavaca",
-    "image": "assets/img/products/pic-con-001-studio.webp",
+    "image": "assets/img/products/pic-con-001-studio.webp?v=20261202",
     "description": "Dos básicos arquitectónicos en plata Ley .925 que mantienen nuestro margen justo e incluyen estuche Burgundy Luxury y envío local sin costo."
   },
   {
@@ -22,7 +22,7 @@
     "savingsMXN": 50,
     "freeLocalShipping": true,
     "badge": "Listo para obsequio · Envío gratis",
-    "image": "assets/img/packaging/estuche-burgundy.webp",
+    "image": "assets/img/packaging/estuche-burgundy.webp?v=20261202",
     "description": "Presentación lista para aniversario o cumpleaños en estuche rígido Burgundy Luxury con tarjeta de autenticidad."
   },
   {
@@ -35,7 +35,7 @@
     "savingsMXN": 50,
     "freeLocalShipping": true,
     "badge": "Composición cotidiana · Envío gratis",
-    "image": "assets/img/products/worn-hand.webp",
+    "image": "assets/img/products/worn-hand.webp?v=20261202",
     "description": "Conjunto ligero pensado para uso diario en oficina o fin de semana sin pérdida de brillo."
   }
 ]
