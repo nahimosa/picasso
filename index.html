@@ -39,6 +39,7 @@
     <link rel="stylesheet" href="css/layout.css" />
     <link rel="stylesheet" href="css/components.css" />
     <link rel="stylesheet" href="css/sections.css" />
+    <link rel="stylesheet" href="css/animations.css" />
 
     <!-- Datos Estructurados LocalBusiness SEO Cuernavaca -->
     <script type="application/ld+json">
@@ -67,10 +68,23 @@
   <body>
     <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
 
+    <!-- Cortina editorial de bienvenida -->
+    <div id="site-preloader" class="site-preloader" aria-hidden="true">
+      <img
+        src="assets/brand/isotipo-p.svg?v=20261202"
+        alt=""
+        class="site-preloader__mark"
+        width="68"
+        height="68"
+      />
+      <span class="site-preloader__wordmark">PICASSO</span>
+      <div class="site-preloader__line"></div>
+    </div>
+
     <!-- Barra Superior de Anuncios (32px, #5A0F1A) -->
     <div class="announcement-bar" role="region" aria-label="Avisos comerciales">
       <p id="announcement-text" class="announcement-bar__text">
-        Plata Ley .925 verificada de Taxco · Entregas seguras en Cuernavaca
+        Plata Ley .925 de Taxco · Entregas en Cuernavaca
       </p>
     </div>
 
@@ -94,17 +108,18 @@
           </button>
 
           <nav class="header-nav" aria-label="Navegación principal">
-            <a href="#catalogo" class="header-nav__link">Catálogo</a>
-            <a href="#sets" class="header-nav__link">Sets</a>
-            <a href="#pedidos-especiales" class="header-nav__link">Pedidos Especiales</a>
-            <a href="#plata-925" class="header-nav__link">Plata .925</a>
-            <a href="#cuernavaca" class="header-nav__link">Cuernavaca</a>
+            <a href="#inicio" class="header-nav__link is-active" data-route="inicio" aria-current="page">Inicio</a>
+            <a href="#catalogo" class="header-nav__link" data-route="catalogo">Catálogo</a>
+            <a href="#sets" class="header-nav__link" data-route="sets">Sets</a>
+            <a href="#pedidos-especiales" class="header-nav__link" data-route="pedidos-especiales">Pedidos</a>
+            <a href="#plata-925" class="header-nav__link" data-route="plata-925">Plata .925</a>
+            <a href="#cuernavaca" class="header-nav__link" data-route="cuernavaca">Cuernavaca</a>
           </nav>
         </div>
 
         <!-- Logotipo Oficial PICASSO con área de protección 1X -->
         <div class="header-logo-wrap">
-          <a href="#inicio" class="brand-logo-header" aria-label="Joyería Picasso Inicio">
+          <a href="#inicio" class="brand-logo-header" data-route="inicio" aria-label="Joyería Picasso Inicio">
             <img
               src="assets/brand/isotipo-p.svg?v=20261202"
               alt=""
@@ -165,778 +180,1132 @@
       </div>
     </header>
 
+    <!-- Indicador de progreso de scroll -->
+    <div id="scroll-progress" class="scroll-progress" aria-hidden="true">
+      <div id="scroll-progress-bar" class="scroll-progress__bar"></div>
+    </div>
+
     <main id="main-content">
-      <!-- 1. HERO EDITORIAL ASIMÉTRICO -->
-      <section id="inicio" class="hero">
-        <div class="hero__grid">
-          <div class="hero__content">
-            <p class="eyebrow">Curaduría Taxco · Cuernavaca, Morelos</p>
-            <h1 class="hero__title">Plata .925 que expresa tu estilo</h1>
-            <p class="hero__subtitle">
-              Joyería contemporánea en plata sólida Ley .925 seleccionada directamente con talleres de Taxco. Precios totales en MXN, gramaje verificado y entregas seguras en Cuernavaca.
-            </p>
-            <div class="hero__ctas">
-              <a href="#catalogo" class="btn btn-primary">Explorar catálogo</a>
-              <a href="#pedidos-especiales" class="btn-link">Pedidos especiales</a>
-            </div>
-            <div class="hero__trust-strip" aria-label="Garantías clave">
-              <span>Ley .925 · NOM-033</span>
-              <span>Catálogo principal $451 – $750 MXN</span>
-              <span>Estuche Burgundy Luxury</span>
-            </div>
+      <!-- ==================================================================
+           VISTA 1: INICIO EDITORIAL ANIMADO (ESTILO PANDORA LIMPIO)
+           ================================================================== -->
+      <section id="view-inicio" class="view-section is-active" data-view="inicio">
+        <!-- 1. HERO EDITORIAL MULTI-SLIDE CON KEN BURNS Y PARALLAX -->
+        <div class="hero" id="hero-showcase">
+          <div class="hero-slides">
+            <!-- Slide 1 -->
+            <article class="hero-slide is-active" data-slide="0">
+              <div class="hero__grid">
+                <div class="hero__content">
+                  <p class="eyebrow hero__eyebrow-anim">Colección Taxco · Cuernavaca, Morelos</p>
+                  <h1 class="hero__title hero__title-anim">Plata .925 que expresa tu estilo</h1>
+                  <p class="hero__subtitle hero__sub-anim">
+                    Una pieza para recordar un momento especial. Curaduría minimalista en plata sólida Ley .925 con acabados de alta joyería.
+                  </p>
+                  <div class="hero__ctas hero__cta-anim">
+                    <button type="button" class="btn btn-primary" data-route="catalogo">
+                      Descubrir catálogo
+                    </button>
+                    <button type="button" class="btn-link" data-route="plata-925">
+                      Autenticidad .925
+                    </button>
+                  </div>
+                </div>
+                <div class="hero__media">
+                  <picture>
+                    <source media="(min-width: 1024px)" srcset="assets/img/hero/hero-desktop.webp?v=20261202" />
+                    <img
+                      src="assets/img/hero/hero-mobile.webp?v=20261202"
+                      alt="Huggies, cadena fina veneciana y anillo liso en plata Ley .925 sobre piedra travertino junto a estuche Burgundy Luxury"
+                      class="hero__img"
+                      width="1360"
+                      height="765"
+                      fetchpriority="high"
+                    />
+                  </picture>
+                </div>
+              </div>
+            </article>
+
+            <!-- Slide 2 -->
+            <article class="hero-slide" data-slide="1">
+              <div class="hero__grid">
+                <div class="hero__content">
+                  <p class="eyebrow hero__eyebrow-anim">Esenciales Contemporáneos</p>
+                  <h2 class="hero__title hero__title-anim">Diseños ligeros pensados en piel</h2>
+                  <p class="hero__subtitle hero__sub-anim">
+                    Huggies, cadenas venecianas y anillos de trazo limpio para combinar todos los días sin perder el brillo natural de la plata.
+                  </p>
+                  <div class="hero__ctas hero__cta-anim">
+                    <button type="button" class="btn btn-primary" data-category-trigger="huggies">
+                      Ver colección en catálogo
+                    </button>
+                    <button type="button" class="btn-link" data-route="sets">
+                      Armar tu set
+                    </button>
+                  </div>
+                </div>
+                <div class="hero__media">
+                  <picture>
+                    <source media="(min-width: 1024px)" srcset="assets/img/products/worn-neck.webp?v=20261202" />
+                    <img
+                      src="assets/img/products/worn-ear.webp?v=20261202"
+                      alt="Joyería minimalista de plata Ley .925 puesta sobre piel en luz natural"
+                      class="hero__img"
+                      width="720"
+                      height="900"
+                    />
+                  </picture>
+                </div>
+              </div>
+            </article>
+
+            <!-- Slide 3 -->
+            <article class="hero-slide" data-slide="2">
+              <div class="hero__grid">
+                <div class="hero__content">
+                  <p class="eyebrow hero__eyebrow-anim">Experiencia Burgundy Luxury</p>
+                  <h2 class="hero__title hero__title-anim">Lista para regalar en Cuernavaca</h2>
+                  <p class="hero__subtitle hero__sub-anim">
+                    Cada pieza llega en estuche rígido Burgundy Luxury, tarjeta de autenticidad quintada y entregas seguras en puntos clave.
+                  </p>
+                  <div class="hero__ctas hero__cta-anim">
+                    <button type="button" class="btn btn-primary" data-route="sets">
+                      Explorar sets de regalo
+                    </button>
+                    <button type="button" class="btn-link" data-route="cuernavaca">
+                      Puntos de entrega
+                    </button>
+                  </div>
+                </div>
+                <div class="hero__media">
+                  <picture>
+                    <source media="(min-width: 1024px)" srcset="assets/img/packaging/estuche-burgundy.webp?v=20261202" />
+                    <img
+                      src="assets/img/products/worn-set.webp?v=20261202"
+                      alt="Estuche rígido Burgundy Luxury y bolsa editorial de Joyería Picasso"
+                      class="hero__img"
+                      width="960"
+                      height="720"
+                    />
+                  </picture>
+                </div>
+              </div>
+            </article>
           </div>
 
-          <div class="hero__media">
-            <picture>
-              <source media="(min-width: 1024px)" srcset="assets/img/hero/hero-desktop.webp?v=20261202" />
-              <img
-                src="assets/img/hero/hero-mobile.webp?v=20261202"
-                alt="Huggies, cadena fina veneciana y anillo liso en plata Ley .925 sobre piedra travertino junto a estuche Burgundy Luxury"
-                class="hero__img"
-                width="1360"
-                height="765"
-                fetchpriority="high"
-              />
-            </picture>
+          <!-- Controles minimalistas de diapositivas -->
+          <div class="hero__controls">
+            <div class="hero-dots" role="tablist" aria-label="Historias principales">
+              <button type="button" class="hero-dot is-active" data-slide-target="0" aria-label="Historia 1">
+                <span>01</span>
+                <span class="hero-dot__bar"></span>
+              </button>
+              <button type="button" class="hero-dot" data-slide-target="1" aria-label="Historia 2">
+                <span>02</span>
+                <span class="hero-dot__bar"></span>
+              </button>
+              <button type="button" class="hero-dot" data-slide-target="2" aria-label="Historia 3">
+                <span>03</span>
+                <span class="hero-dot__bar"></span>
+              </button>
+            </div>
+            <button type="button" class="btn-link" style="min-height: 36px" data-route="catalogo">
+              Ir al catálogo completo
+            </button>
           </div>
         </div>
-      </section>
 
-      <!-- 2. FRANJA DE CATEGORÍAS VISUALES (Estilo Pandora mejorado) -->
-      <section class="categories-section" aria-labelledby="categories-heading">
-        <div class="container">
-          <div class="section-header section-header--split" style="margin-bottom: var(--space-5)">
-            <div>
-              <p class="eyebrow">Compra por categoría</p>
-              <h2 id="categories-heading" class="section-title">Siluetas esenciales en plata .925</h2>
+        <!-- 2. COMPRA POR CATEGORÍA INTERACTIVA ESTILO PANDORA (SIN PRECIOS NI TABLAS) -->
+        <section class="section section--ivory" aria-labelledby="pandora-cat-heading">
+          <div class="container">
+            <div class="pandora-split">
+              <div data-reveal>
+                <p class="eyebrow">Compra por categoría</p>
+                <h2 id="pandora-cat-heading" class="section-title" style="margin-top: 0.4rem; margin-bottom: 1.5rem">
+                  Siluetas esenciales en plata .925
+                </h2>
+
+                <div class="pandora-cat-list" id="pandora-cat-list">
+                  <button
+                    type="button"
+                    class="pandora-cat-item is-active"
+                    data-preview-index="0"
+                    data-category-trigger="huggies"
+                  >
+                    <span class="pandora-cat-item__num">01</span>
+                    <span class="pandora-cat-item__name">Huggies</span>
+                    <span class="pandora-cat-item__arrow">Explorar &rarr;</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="pandora-cat-item"
+                    data-preview-index="1"
+                    data-category-trigger="cadenas"
+                  >
+                    <span class="pandora-cat-item__num">02</span>
+                    <span class="pandora-cat-item__name">Cadenas y Collares</span>
+                    <span class="pandora-cat-item__arrow">Explorar &rarr;</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="pandora-cat-item"
+                    data-preview-index="2"
+                    data-category-trigger="anillos"
+                  >
+                    <span class="pandora-cat-item__num">03</span>
+                    <span class="pandora-cat-item__name">Anillos</span>
+                    <span class="pandora-cat-item__arrow">Explorar &rarr;</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="pandora-cat-item"
+                    data-preview-index="3"
+                    data-category-trigger="pulseras"
+                  >
+                    <span class="pandora-cat-item__num">04</span>
+                    <span class="pandora-cat-item__name">Pulseras</span>
+                    <span class="pandora-cat-item__arrow">Explorar &rarr;</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="pandora-cat-item"
+                    data-preview-index="4"
+                    data-category-trigger="dijes"
+                  >
+                    <span class="pandora-cat-item__num">05</span>
+                    <span class="pandora-cat-item__name">Dijes</span>
+                    <span class="pandora-cat-item__arrow">Explorar &rarr;</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="pandora-cat-item"
+                    data-preview-index="5"
+                    data-category-trigger="conjuntos"
+                  >
+                    <span class="pandora-cat-item__num">06</span>
+                    <span class="pandora-cat-item__name">Conjuntos</span>
+                    <span class="pandora-cat-item__arrow">Explorar &rarr;</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="pandora-preview" data-reveal="curtain">
+                <div class="pandora-preview__stage" id="pandora-preview-stage">
+                  <img src="assets/img/products/pic-hug-001-studio.webp?v=20261202" alt="Huggies en plata Ley .925" class="pandora-preview__img is-active" />
+                  <img src="assets/img/products/pic-cad-001-studio.webp?v=20261202" alt="Cadenas y collares en plata Ley .925" class="pandora-preview__img" />
+                  <img src="assets/img/products/pic-ani-001-studio.webp?v=20261202" alt="Anillos minimalistas en plata Ley .925" class="pandora-preview__img" />
+                  <img src="assets/img/products/pic-pul-001-studio.webp?v=20261202" alt="Pulseras en plata Ley .925" class="pandora-preview__img" />
+                  <img src="assets/img/products/pic-dij-001-studio.webp?v=20261202" alt="Dijes en plata Ley .925" class="pandora-preview__img" />
+                  <img src="assets/img/products/pic-con-001-studio.webp?v=20261202" alt="Conjuntos curados en plata Ley .925" class="pandora-preview__img" />
+                </div>
+                <div class="pandora-preview__bar">
+                  <span id="pandora-preview-label" style="font-size: var(--text-xs); letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-muted)">
+                    Huggies · Plata Ley .925
+                  </span>
+                  <button type="button" id="pandora-preview-cta" class="btn-link" style="min-height: 36px" data-category-trigger="huggies">
+                    Ver piezas y precios
+                  </button>
+                </div>
+              </div>
             </div>
-            <button type="button" id="reset-category-btn" class="btn-link">
-              Ver todas las piezas
-            </button>
           </div>
+        </section>
 
-          <div class="categories-strip" role="list">
-            <button type="button" class="category-card" data-category-trigger="huggies" role="listitem">
-              <div class="category-card__media">
-                <img
-                  src="assets/img/products/pic-hug-001-studio.webp?v=20261202"
-                  alt="Aretes tipo Huggies en plata Ley .925"
-                  class="category-card__img"
-                  loading="lazy"
-                />
-              </div>
-              <span class="category-card__label">Huggies</span>
-            </button>
-
-            <button type="button" class="category-card" data-category-trigger="cadenas" role="listitem">
-              <div class="category-card__media">
-                <img
-                  src="assets/img/products/pic-cad-001-studio.webp?v=20261202"
-                  alt="Cadenas y collares finos en plata Ley .925"
-                  class="category-card__img"
-                  loading="lazy"
-                />
-              </div>
-              <span class="category-card__label">Cadenas y Collares</span>
-            </button>
-
-            <button type="button" class="category-card" data-category-trigger="anillos" role="listitem">
-              <div class="category-card__media">
-                <img
-                  src="assets/img/products/pic-ani-001-studio.webp?v=20261202"
-                  alt="Anillos minimalistas en plata Ley .925"
-                  class="category-card__img"
-                  loading="lazy"
-                />
-              </div>
-              <span class="category-card__label">Anillos</span>
-            </button>
-
-            <button type="button" class="category-card" data-category-trigger="pulseras" role="listitem">
-              <div class="category-card__media">
-                <img
-                  src="assets/img/products/pic-pul-001-studio.webp?v=20261202"
-                  alt="Pulseras y brazaletes en plata Ley .925"
-                  class="category-card__img"
-                  loading="lazy"
-                />
-              </div>
-              <span class="category-card__label">Pulseras</span>
-            </button>
-
-            <button type="button" class="category-card" data-category-trigger="dijes" role="listitem">
-              <div class="category-card__media">
-                <img
-                  src="assets/img/products/pic-dij-001-studio.webp?v=20261202"
-                  alt="Dijes minimalistas en plata Ley .925"
-                  class="category-card__img"
-                  loading="lazy"
-                />
-              </div>
-              <span class="category-card__label">Dijes</span>
-            </button>
-
-            <button type="button" class="category-card" data-category-trigger="conjuntos" role="listitem">
-              <div class="category-card__media">
-                <img
-                  src="assets/img/products/pic-con-001-studio.webp?v=20261202"
-                  alt="Conjuntos curados en plata Ley .925"
-                  class="category-card__img"
-                  loading="lazy"
-                />
-              </div>
-              <span class="category-card__label">Conjuntos</span>
-            </button>
-          </div>
+        <!-- Separador artesanal animado con sol Picasso -->
+        <div class="editorial-divider" aria-hidden="true">
+          <span class="editorial-divider__line" data-reveal="line"></span>
+          <svg class="editorial-sun-spin" width="28" height="28" viewBox="0 0 44 44" fill="none" stroke="#5A0F1A" stroke-width="1.1">
+            <circle cx="22" cy="22" r="6.5" />
+            <path d="M22 4v9M22 31v9M4 22h9M31 22h9M9.3 9.3l6.4 6.4M28.3 28.3l6.4 6.4M34.7 9.3l-6.4 6.4M15.7 28.3l-6.4 6.4" />
+          </svg>
+          <span class="editorial-divider__line" data-reveal="line"></span>
         </div>
-      </section>
 
-      <!-- 3. CATÁLOGO INTERACTIVO PRINCIPAL -->
-      <section id="catalogo" class="section section--bone" aria-labelledby="catalog-heading">
-        <div class="container">
-          <div class="section-header section-header--split">
-            <div>
-              <p class="eyebrow">Inventario actualizado · +90% publicado</p>
-              <h2 id="catalog-heading" class="section-title">Catálogo de Plata Ley .925</h2>
-              <p class="section-lead">
-                Cada pieza muestra desde el primer vistazo su pureza, gramaje real y precio total en MXN. Pasa el cursor para verla puesta en piel.
-              </p>
+        <!-- 3. GALERÍA VISUAL LOOKBOOK ("DETALLES QUE DEFINEN TU ESTILO") -->
+        <section class="section section--bone" aria-labelledby="lookbook-heading">
+          <div class="container">
+            <div class="section-header section-header--split" data-reveal>
+              <div>
+                <p class="eyebrow">Lookbook Editorial · @joyeria.picasso</p>
+                <h2 id="lookbook-heading" class="section-title">Detalles que definen tu estilo</h2>
+                <p class="section-lead">
+                  Fotografía real de piezas minimalistas puestas en piel, detalles de eslabón y resguardo artesanal.
+                </p>
+              </div>
+              <button type="button" class="btn btn-outline-burgundy" data-route="catalogo">
+                Ver catálogo completo
+              </button>
             </div>
-            <button type="button" id="open-size-guide-inline" class="btn-link">
-              Guía de tallas y largos
-            </button>
-          </div>
 
-          <div class="catalog-toolbar">
-            <!-- Acciones Móviles -->
-            <div class="catalog-mobile-actions">
-              <button type="button" id="open-mobile-filters" class="btn btn-secondary btn--sm" style="flex: 1">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25">
-                  <path d="M4 6h16M7 12h10M10 18h4" />
+            <div class="lookbook-grid">
+              <button type="button" class="lookbook-tile" data-reveal="curtain" style="--reveal-delay: 0ms" data-category-trigger="huggies">
+                <div class="lookbook-tile__media">
+                  <img src="assets/img/products/worn-ear.webp?v=20261202" alt="Huggies minimalistas puestos en oreja" class="lookbook-tile__img" loading="lazy" />
+                </div>
+                <div class="lookbook-tile__caption">
+                  <span class="lookbook-tile__title">Minimalismo diario</span>
+                  <span class="lookbook-tile__tag">Huggies</span>
+                </div>
+              </button>
+
+              <button type="button" class="lookbook-tile" data-reveal="curtain" style="--reveal-delay: 80ms" data-category-trigger="cadenas">
+                <div class="lookbook-tile__media">
+                  <img src="assets/img/products/worn-neck.webp?v=20261202" alt="Collar fino de plata Ley .925 sobre lino" class="lookbook-tile__img" loading="lazy" />
+                </div>
+                <div class="lookbook-tile__caption">
+                  <span class="lookbook-tile__title">Caída limpia en piel</span>
+                  <span class="lookbook-tile__tag">Collares</span>
+                </div>
+              </button>
+
+              <button type="button" class="lookbook-tile" data-reveal="curtain" style="--reveal-delay: 160ms" data-category-trigger="anillos">
+                <div class="lookbook-tile__media">
+                  <img src="assets/img/products/worn-hand.webp?v=20261202" alt="Anillos lisos y pulsera fina de plata Ley .925 en manos" class="lookbook-tile__img" loading="lazy" />
+                </div>
+                <div class="lookbook-tile__caption">
+                  <span class="lookbook-tile__title">Trazos arquitectónicos</span>
+                  <span class="lookbook-tile__tag">Anillos</span>
+                </div>
+              </button>
+
+              <button type="button" class="lookbook-tile" data-reveal="curtain" style="--reveal-delay: 60ms" data-route="sets">
+                <div class="lookbook-tile__media">
+                  <img src="assets/img/products/pic-con-001-studio.webp?v=20261202" alt="Set curado de huggies y cadena veneciana sobre terciopelo burgundy" class="lookbook-tile__img" loading="lazy" />
+                </div>
+                <div class="lookbook-tile__caption">
+                  <span class="lookbook-tile__title">Composiciones curadas</span>
+                  <span class="lookbook-tile__tag">Arma tu Set</span>
+                </div>
+              </button>
+
+              <button type="button" class="lookbook-tile" data-reveal="curtain" style="--reveal-delay: 140ms" data-route="plata-925">
+                <div class="lookbook-tile__media">
+                  <img src="assets/img/products/taxco-stamp-925.webp?v=20261202" alt="Quintado macro 925 Taxco en plata auténtica" class="lookbook-tile__img" loading="lazy" />
+                </div>
+                <div class="lookbook-tile__caption">
+                  <span class="lookbook-tile__title">Quintado verificado</span>
+                  <span class="lookbook-tile__tag">Plata .925</span>
+                </div>
+              </button>
+
+              <button type="button" class="lookbook-tile" data-reveal="curtain" style="--reveal-delay: 220ms" data-route="cuernavaca">
+                <div class="lookbook-tile__media">
+                  <img src="assets/img/products/packaging-thumb.webp?v=20261202" alt="Estuche rígido Burgundy Luxury abierto con joya de plata" class="lookbook-tile__img" loading="lazy" />
+                </div>
+                <div class="lookbook-tile__caption">
+                  <span class="lookbook-tile__title">Presentación Burgundy</span>
+                  <span class="lookbook-tile__tag">Cuernavaca</span>
+                </div>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. CAMPAÑA EDITORIAL 1: AUTENTICIDAD TAXCO -->
+        <section class="section section--ivory" aria-label="Historia Plata Ley .925">
+          <div class="container">
+            <div class="split-50">
+              <div class="campaign-duo" data-reveal="curtain">
+                <img src="assets/img/products/worn-ear-detail.webp?v=20261202" alt="Detalle cercano de huggies Ley .925" loading="lazy" />
+                <img src="assets/img/products/worn-wrist.webp?v=20261202" alt="Detalle de pulsera fina Ley .925 en muñeca" loading="lazy" />
+              </div>
+
+              <div data-reveal style="--reveal-delay: 120ms">
+                <p class="eyebrow">Origen Taxco, Guerrero</p>
+                <h2 class="section-title" style="margin-top: 0.4rem">
+                  Plata sólida que no oculta su composición
+                </h2>
+                <p class="section-lead" style="margin-top: 0.85rem">
+                  Cada joya se selecciona directamente con talleres plateros de Taxco y se audita pieza por pieza: quintado legible .925, gramaje exacto y guía de cuidado en clima cálido.
+                </p>
+                <div style="display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.5rem">
+                  <button type="button" class="btn btn-primary" data-route="plata-925">
+                    Verificación .925 y comparativa
+                  </button>
+                  <button type="button" class="btn btn-secondary" data-route="catalogo">
+                    Explorar precios y tallas
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. CAMPAÑA EDITORIAL 2: BURGUNDY LUXURY & PEDIDOS ESPECIALES -->
+        <section class="section section--bone" aria-label="Sets y Pedidos Especiales">
+          <div class="container">
+            <div class="split-50">
+              <div data-reveal>
+                <p class="eyebrow">Experiencia de Regalo &amp; A la Medida</p>
+                <h2 class="section-title" style="margin-top: 0.4rem">
+                  Del taller de Taxco a tu estuche Burgundy Luxury
+                </h2>
+                <p class="section-lead" style="margin-top: 0.85rem">
+                  Combina conjuntos con envío local sin costo en Cuernavaca o solicita piezas personalizadas bajo pedido con 50% de anticipo y atención humana en menos de 2 horas hábiles.
+                </p>
+                <div style="display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.5rem">
+                  <button type="button" class="btn btn-primary" data-route="sets">
+                    Armar tu Set
+                  </button>
+                  <button type="button" class="btn-link" data-route="pedidos-especiales">
+                    Solicitar pedido especial
+                  </button>
+                </div>
+              </div>
+
+              <div class="packaging-frame" data-reveal="curtain" style="--reveal-delay: 100ms">
+                <img
+                  src="assets/img/packaging/estuche-burgundy.webp?v=20261202"
+                  alt="Estuche rígido Burgundy Luxury y bolsa de entrega Joyería Picasso"
+                  class="packaging-frame__img"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Franja de 4 pilares (Pandora-inspired con hairlines) -->
+        <section class="section--warm" style="border-bottom: var(--border-hairline); padding-block: 2.5rem" aria-label="Compromisos Joyería Picasso">
+          <div class="container">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.5rem">
+              <div style="display: flex; align-items: flex-start; gap: 0.75rem" data-reveal>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5A0F1A" stroke-width="1.25" style="flex-shrink: 0">
+                  <path d="M12 3.25 4.75 6.4v5.35c0 4.65 3.1 8.55 7.25 9.5 4.15-.95 7.25-4.85 7.25-9.5V6.4L12 3.25Z" />
+                  <path d="m9.25 12 2 2 3.75-4" />
                 </svg>
-                Filtrar y ordenar
-              </button>
-              <button
-                type="button"
-                class="filter-pill"
-                data-price-quick="451-750"
-                aria-pressed="false"
-              >
-                $451 – $750
-              </button>
-            </div>
-
-            <!-- Filtros Desktop -->
-            <div class="catalog-filters-desktop" aria-label="Filtros del catálogo">
-              <div class="filter-group">
-                <label for="filter-category" class="sr-only">Categoría</label>
-                <select id="filter-category" class="filter-select">
-                  <option value="all">Todas las categorías</option>
-                  <option value="huggies">Huggies</option>
-                  <option value="cadenas">Cadenas y Collares</option>
-                  <option value="anillos">Anillos</option>
-                  <option value="pulseras">Pulseras</option>
-                  <option value="dijes">Dijes</option>
-                  <option value="conjuntos">Conjuntos</option>
-                </select>
+                <div>
+                  <strong style="font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase">Plata Ley .925 Real</strong>
+                  <p style="font-size: 0.75rem; color: var(--color-muted)">Quintado y gramaje verificado NOM-033.</p>
+                </div>
               </div>
-
-              <div class="filter-group" role="group" aria-label="Rango de precio MXN">
-                <button type="button" class="filter-pill is-active" data-price-filter="all">
-                  Todos
-                </button>
-                <button type="button" class="filter-pill" data-price-filter="0-450">
-                  Hasta $450
-                </button>
-                <button type="button" class="filter-pill" data-price-filter="451-750">
-                  $451 – $750 MXN
-                </button>
-                <button type="button" class="filter-pill" data-price-filter="751+">
-                  Más de $750
-                </button>
+              <div style="display: flex; align-items: flex-start; gap: 0.75rem; --reveal-delay: 70ms" data-reveal>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5A0F1A" stroke-width="1.25" style="flex-shrink: 0">
+                  <path d="M12 20.25s6-5.25 6-10.25a6 6 0 1 0-12 0c0 5 6 10.25 6 10.25Z" />
+                  <circle cx="12" cy="10" r="2.25" />
+                </svg>
+                <div>
+                  <strong style="font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase">Entregas en Cuernavaca</strong>
+                  <p style="font-size: 0.75rem; color: var(--color-muted)">Envío local gratis desde $950 MXN o puntos seguros.</p>
+                </div>
               </div>
-
-              <div class="filter-group">
-                <label for="filter-style" class="sr-only">Estilo</label>
-                <select id="filter-style" class="filter-select">
-                  <option value="all">Estilo: Todos</option>
-                  <option value="minimalist">Minimalista</option>
-                  <option value="gift">Para regalo</option>
-                  <option value="new">Novedades</option>
-                </select>
+              <div style="display: flex; align-items: flex-start; gap: 0.75rem; --reveal-delay: 140ms" data-reveal>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5A0F1A" stroke-width="1.25" style="flex-shrink: 0">
+                  <path d="M4 19V5h16v11H8l-4 3Z" />
+                </svg>
+                <div>
+                  <strong style="font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase">Asesoría &lt; 2 h hábiles</strong>
+                  <p style="font-size: 0.75rem; color: var(--color-muted)">Atención directa 1 a 1 en WhatsApp Business.</p>
+                </div>
               </div>
-
-              <div class="filter-group">
-                <label for="filter-availability" class="sr-only">Disponibilidad</label>
-                <select id="filter-availability" class="filter-select">
-                  <option value="all">Disponibilidad: Todas</option>
-                  <option value="in_stock">Entrega inmediata</option>
-                  <option value="made_to_order">Bajo pedido (Taxco)</option>
-                </select>
+              <div style="display: flex; align-items: flex-start; gap: 0.75rem; --reveal-delay: 210ms" data-reveal>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5A0F1A" stroke-width="1.25" style="flex-shrink: 0">
+                  <path d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5v-7Z" />
+                  <path d="M4 8.5 12 13l8-4.5" />
+                  <path d="M12 13v7" />
+                </svg>
+                <div>
+                  <strong style="font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase">Estuche Burgundy Luxury</strong>
+                  <p style="font-size: 0.75rem; color: var(--color-muted)">Presentación rígida con tarjeta de autenticidad.</p>
+                </div>
               </div>
-            </div>
-
-            <div class="catalog-filters-desktop">
-              <label for="sort-catalog" class="sr-only">Ordenar por</label>
-              <select id="sort-catalog" class="filter-select">
-                <option value="popular">Orden: Más populares</option>
-                <option value="price-asc">Precio: Menor a mayor</option>
-                <option value="price-desc">Precio: Mayor a menor</option>
-              </select>
             </div>
           </div>
+        </section>
 
-          <div class="catalog-meta-row">
-            <span id="catalog-count-label">Cargando piezas...</span>
-            <button type="button" id="clear-filters-btn" class="btn-link" hidden>
-              Limpiar filtros
+        <!-- CLUB DE FECHAS ESPECIALES -->
+        <section id="club-fechas" class="club-banner" aria-labelledby="club-heading">
+          <div class="container">
+            <div class="club-card" data-reveal>
+              <div>
+                <p class="eyebrow">Concierge de Regalos · CRM Picasso</p>
+                <h2 id="club-heading" class="section-title" style="margin-top: 0.4rem">
+                  Nunca olvides una fecha especial
+                </h2>
+                <p class="section-lead" style="margin-top: 0.85rem">
+                  Registra un cumpleaños o aniversario y recibe un recordatorio discreto con 7 días de anticipación junto con sugerencias curadas en tu presupuesto ideal.
+                </p>
+              </div>
+
+              <form id="crm-club-form" style="display: flex; flex-direction: column; gap: 1rem" novalidate>
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label for="club-name" class="field__label">Tu nombre</label>
+                    <input id="club-name" name="name" type="text" class="field__input" required placeholder="Ej. Sofía Alarcón" />
+                  </div>
+                  <div class="field">
+                    <label for="club-contact" class="field__label">WhatsApp o correo</label>
+                    <input id="club-contact" name="contact" type="text" class="field__input" required placeholder="777 000 0000 o correo" />
+                  </div>
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label for="club-occasion" class="field__label">Ocasión</label>
+                    <select id="club-occasion" name="occasion" class="field__select">
+                      <option value="Cumpleaños">Cumpleaños</option>
+                      <option value="Aniversario">Aniversario</option>
+                      <option value="Graduación o fecha especial">Graduación o fecha especial</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="club-date" class="field__label">Fecha a recordar</label>
+                    <input id="club-date" name="date" type="date" class="field__input" required />
+                  </div>
+                </div>
+
+                <label class="field__checkbox">
+                  <input type="checkbox" id="club-privacy" required />
+                  <span>
+                    Autorizo el uso de mis datos exclusivamente para recordatorios conforme al
+                    <a href="legal/aviso-privacidad.html" style="text-decoration: underline; color: var(--color-burgundy)">Aviso de Privacidad</a>.
+                  </span>
+                </label>
+
+                <div id="club-feedback" class="field__error" hidden></div>
+                <div id="club-success" class="badge badge--ok" hidden style="padding: 0.75rem; justify-content: flex-start; text-transform: none; letter-spacing: normal"></div>
+
+                <button type="submit" class="btn btn-primary">
+                  Registrar fecha especial
+                </button>
+              </form>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- ==================================================================
+           VISTA 2: CATÁLOGO INTERACTIVO COMPLETO (PRECIOS, TALLAS Y FILTROS)
+           ================================================================== -->
+      <section id="view-catalogo" class="view-section" data-view="catalogo" hidden>
+        <div class="section-breadcrumb">
+          <div class="container section-breadcrumb__inner">
+            <span>Inicio / Catálogo Plata Ley .925</span>
+            <button type="button" class="btn-link" style="min-height: auto" data-route="inicio">
+              &larr; Volver a Inicio
             </button>
           </div>
-
-          <div id="catalog-grid" class="catalog-grid" aria-live="polite"></div>
         </div>
-      </section>
 
-      <!-- 4. ARMA TU SET (BUNDLING — BLOQUE LAMBIN) -->
-      <section id="sets" class="section section--ivory" aria-labelledby="sets-heading">
-        <div class="container">
-          <div class="section-header">
-            <p class="eyebrow">Sets &amp; Bundling Curado</p>
-            <h2 id="sets-heading" class="section-title">Arma tu Set en Plata .925</h2>
-            <p class="section-lead">
-              Combina dos o más piezas complementarias para elevar tu composición diaria y desbloquear envío local sin costo en Cuernavaca desde $950 MXN.
-            </p>
-          </div>
-
-          <div class="bundles-layout">
-            <div>
-              <h3 style="font-size: 1.1rem; margin-bottom: var(--space-4)">
-                Combinaciones curadas listas para entregar
-              </h3>
-              <div id="curated-bundles-list" class="curated-bundles-list"></div>
+        <section class="categories-section" aria-labelledby="categories-heading">
+          <div class="container">
+            <div class="section-header section-header--split" style="margin-bottom: var(--space-5)">
+              <div>
+                <p class="eyebrow">Categorías del catálogo</p>
+                <h2 id="categories-heading" class="section-title">Elige tu categoría</h2>
+              </div>
+              <button type="button" id="reset-category-btn" class="btn-link">
+                Ver todas las piezas
+              </button>
             </div>
 
-            <div class="bundle-builder" aria-label="Constructor interactivo de sets">
-              <div>
-                <p class="eyebrow">Selector interactivo (2+ piezas)</p>
-                <h3 style="font-size: 1.2rem; margin-top: 0.25rem">Diseña tu propio set</h3>
-              </div>
-              <div id="bundle-builder-list" class="bundle-builder__list"></div>
+            <div class="categories-strip" role="list">
+              <button type="button" class="category-card" data-category-trigger="huggies" role="listitem">
+                <div class="category-card__media">
+                  <img src="assets/img/products/pic-hug-001-studio.webp?v=20261202" alt="Aretes tipo Huggies en plata Ley .925" class="category-card__img" loading="lazy" />
+                </div>
+                <span class="category-card__label">Huggies</span>
+              </button>
 
-              <div class="bundle-summary">
-                <div class="bundle-summary__row">
-                  <span>Piezas seleccionadas</span>
-                  <strong id="bundle-selected-count">0</strong>
+              <button type="button" class="category-card" data-category-trigger="cadenas" role="listitem">
+                <div class="category-card__media">
+                  <img src="assets/img/products/pic-cad-001-studio.webp?v=20261202" alt="Cadenas y collares finos en plata Ley .925" class="category-card__img" loading="lazy" />
                 </div>
-                <div class="bundle-summary__row">
-                  <span>Peso total en Plata .925</span>
-                  <strong id="bundle-selected-weight">0.0 g</strong>
+                <span class="category-card__label">Cadenas y Collares</span>
+              </button>
+
+              <button type="button" class="category-card" data-category-trigger="anillos" role="listitem">
+                <div class="category-card__media">
+                  <img src="assets/img/products/pic-ani-001-studio.webp?v=20261202" alt="Anillos minimalistas en plata Ley .925" class="category-card__img" loading="lazy" />
                 </div>
-                <div class="bundle-summary__row">
-                  <span>Total del Set (IVA incluido)</span>
-                  <strong id="bundle-selected-total">$0 MXN</strong>
+                <span class="category-card__label">Anillos</span>
+              </button>
+
+              <button type="button" class="category-card" data-category-trigger="pulseras" role="listitem">
+                <div class="category-card__media">
+                  <img src="assets/img/products/pic-pul-001-studio.webp?v=20261202" alt="Pulseras y brazaletes en plata Ley .925" class="category-card__img" loading="lazy" />
                 </div>
-                <p id="bundle-shipping-status" style="font-size: var(--text-xs); color: var(--color-muted)">
-                  Selecciona al menos 2 piezas para activar tu set con envío local gratuito al alcanzar $950 MXN.
+                <span class="category-card__label">Pulseras</span>
+              </button>
+
+              <button type="button" class="category-card" data-category-trigger="dijes" role="listitem">
+                <div class="category-card__media">
+                  <img src="assets/img/products/pic-dij-001-studio.webp?v=20261202" alt="Dijes minimalistas en plata Ley .925" class="category-card__img" loading="lazy" />
+                </div>
+                <span class="category-card__label">Dijes</span>
+              </button>
+
+              <button type="button" class="category-card" data-category-trigger="conjuntos" role="listitem">
+                <div class="category-card__media">
+                  <img src="assets/img/products/pic-con-001-studio.webp?v=20261202" alt="Conjuntos curados en plata Ley .925" class="category-card__img" loading="lazy" />
+                </div>
+                <span class="category-card__label">Conjuntos</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section id="catalogo" class="section section--bone" aria-labelledby="catalog-heading">
+          <div class="container">
+            <div class="section-header section-header--split">
+              <div>
+                <p class="eyebrow">Inventario actualizado · +90% publicado</p>
+                <h1 id="catalog-heading" class="section-title">Catálogo de Plata Ley .925</h1>
+                <p class="section-lead">
+                  Cada pieza muestra desde el primer vistazo su pureza, gramaje real y precio total en MXN. Pasa el cursor para verla puesta en piel.
                 </p>
-                <button
-                  type="button"
-                  id="add-custom-bundle-btn"
-                  class="btn btn-primary btn--full"
-                  disabled
-                >
-                  Agregar set a la bolsa
+              </div>
+              <button type="button" id="open-size-guide-inline" class="btn-link">
+                Guía de tallas y largos
+              </button>
+            </div>
+
+            <div class="catalog-toolbar">
+              <div class="catalog-mobile-actions">
+                <button type="button" id="open-mobile-filters" class="btn btn-secondary btn--sm" style="flex: 1">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25">
+                    <path d="M4 6h16M7 12h10M10 18h4" />
+                  </svg>
+                  Filtrar y ordenar
+                </button>
+                <button type="button" class="filter-pill" data-price-quick="451-750" aria-pressed="false">
+                  $451 – $750
                 </button>
               </div>
+
+              <div class="catalog-filters-desktop" aria-label="Filtros del catálogo">
+                <div class="filter-group">
+                  <label for="filter-category" class="sr-only">Categoría</label>
+                  <select id="filter-category" class="filter-select">
+                    <option value="all">Todas las categorías</option>
+                    <option value="huggies">Huggies</option>
+                    <option value="cadenas">Cadenas y Collares</option>
+                    <option value="anillos">Anillos</option>
+                    <option value="pulseras">Pulseras</option>
+                    <option value="dijes">Dijes</option>
+                    <option value="conjuntos">Conjuntos</option>
+                  </select>
+                </div>
+
+                <div class="filter-group" role="group" aria-label="Rango de precio MXN">
+                  <button type="button" class="filter-pill is-active" data-price-filter="all">Todos</button>
+                  <button type="button" class="filter-pill" data-price-filter="0-450">Hasta $450</button>
+                  <button type="button" class="filter-pill" data-price-filter="451-750">$451 – $750 MXN</button>
+                  <button type="button" class="filter-pill" data-price-filter="751+">Más de $750</button>
+                </div>
+
+                <div class="filter-group">
+                  <label for="filter-style" class="sr-only">Estilo</label>
+                  <select id="filter-style" class="filter-select">
+                    <option value="all">Estilo: Todos</option>
+                    <option value="minimalist">Minimalista</option>
+                    <option value="gift">Para regalo</option>
+                    <option value="new">Novedades</option>
+                  </select>
+                </div>
+
+                <div class="filter-group">
+                  <label for="filter-availability" class="sr-only">Disponibilidad</label>
+                  <select id="filter-availability" class="filter-select">
+                    <option value="all">Disponibilidad: Todas</option>
+                    <option value="in_stock">Entrega inmediata</option>
+                    <option value="made_to_order">Bajo pedido (Taxco)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="catalog-filters-desktop">
+                <label for="sort-catalog" class="sr-only">Ordenar por</label>
+                <select id="sort-catalog" class="filter-select">
+                  <option value="popular">Orden: Más populares</option>
+                  <option value="price-asc">Precio: Menor a mayor</option>
+                  <option value="price-desc">Precio: Mayor a menor</option>
+                </select>
+              </div>
             </div>
+
+            <div class="catalog-meta-row">
+              <span id="catalog-count-label">Cargando piezas...</span>
+              <button type="button" id="clear-filters-btn" class="btn-link" hidden>
+                Limpiar filtros
+              </button>
+            </div>
+
+            <div id="catalog-grid" class="catalog-grid" aria-live="polite"></div>
           </div>
-        </div>
+        </section>
       </section>
 
-      <!-- 5. AUTENTICIDAD VERIFICADA TAXCO .925 Y COMPARATIVA -->
-      <section id="plata-925" class="section section--bone" aria-labelledby="authenticity-heading">
-        <div class="container">
-          <div class="section-header">
-            <p class="eyebrow">Transparencia Técnica · NOM-033-SCFI-1994</p>
-            <h2 id="authenticity-heading" class="section-title">
-              Verificación Taxco .925 y Guía de Cuidado
-            </h2>
-            <p class="section-lead">
-              Cada pieza se revisa al 100% en broches, soldaduras, gramaje y quintado .925 antes de salir de Taxco hacia Cuernavaca.
-            </p>
+      <!-- ==================================================================
+           VISTA 3: ARMA TU SET (BUNDLING — BLOQUE LAMBIN)
+           ================================================================== -->
+      <section id="view-sets" class="view-section" data-view="sets" hidden>
+        <div class="section-breadcrumb">
+          <div class="container section-breadcrumb__inner">
+            <span>Inicio / Arma tu Set</span>
+            <button type="button" class="btn-link" style="min-height: auto" data-route="inicio">
+              &larr; Volver a Inicio
+            </button>
           </div>
+        </div>
 
-          <div class="authenticity-grid">
-            <div class="hallmark-viewer">
-              <div
-                id="hallmark-stage"
-                class="hallmark-viewer__stage"
-                role="button"
-                tabindex="0"
-                aria-label="Acercar lupa sobre el sello quintado 925 Taxco"
-              >
+        <section id="sets" class="section section--ivory" aria-labelledby="sets-heading">
+          <div class="container">
+            <div class="section-header" data-reveal>
+              <p class="eyebrow">Sets &amp; Bundling Curado</p>
+              <h1 id="sets-heading" class="section-title">Arma tu Set en Plata .925</h1>
+              <p class="section-lead">
+                Combina dos o más piezas complementarias para elevar tu composición diaria y desbloquear envío local sin costo en Cuernavaca desde $950 MXN.
+              </p>
+            </div>
+
+            <div class="bundles-layout">
+              <div data-reveal>
+                <h2 style="font-size: 1.15rem; margin-bottom: var(--space-4)">
+                  Combinaciones curadas listas para entregar
+                </h2>
+                <div id="curated-bundles-list" class="curated-bundles-list"></div>
+              </div>
+
+              <div class="bundle-builder" data-reveal style="--reveal-delay: 120ms" aria-label="Constructor interactivo de sets">
+                <div>
+                  <p class="eyebrow">Selector interactivo (2+ piezas)</p>
+                  <h2 style="font-size: 1.2rem; margin-top: 0.25rem">Diseña tu propio set</h2>
+                </div>
+                <div id="bundle-builder-list" class="bundle-builder__list"></div>
+
+                <div class="bundle-summary">
+                  <div class="bundle-summary__row">
+                    <span>Piezas seleccionadas</span>
+                    <strong id="bundle-selected-count">0</strong>
+                  </div>
+                  <div class="bundle-summary__row">
+                    <span>Peso total en Plata .925</span>
+                    <strong id="bundle-selected-weight">0.0 g</strong>
+                  </div>
+                  <div class="bundle-summary__row">
+                    <span>Total del Set (IVA incluido)</span>
+                    <strong id="bundle-selected-total">$0 MXN</strong>
+                  </div>
+                  <p id="bundle-shipping-status" style="font-size: var(--text-xs); color: var(--color-muted)">
+                    Selecciona al menos 2 piezas para activar tu set con envío local gratuito al alcanzar $950 MXN.
+                  </p>
+                  <button type="button" id="add-custom-bundle-btn" class="btn btn-primary btn--full" disabled>
+                    Agregar set a la bolsa
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- ==================================================================
+           VISTA 4: PEDIDOS ESPECIALES DE TAXCO (ANTICIPO 50%)
+           ================================================================== -->
+      <section id="view-pedidos-especiales" class="view-section" data-view="pedidos-especiales" hidden>
+        <div class="section-breadcrumb">
+          <div class="container section-breadcrumb__inner">
+            <span>Inicio / Pedidos Especiales de Taxco</span>
+            <button type="button" class="btn-link" style="min-height: auto" data-route="inicio">
+              &larr; Volver a Inicio
+            </button>
+          </div>
+        </div>
+
+        <section id="pedidos-especiales" class="section section--ivory" aria-labelledby="custom-orders-heading">
+          <div class="container">
+            <div class="section-header" data-reveal>
+              <p class="eyebrow">A la medida sin espera excesiva</p>
+              <h1 id="custom-orders-heading" class="section-title">Pedidos Especiales de Taxco</h1>
+              <p class="section-lead">
+                ¿Buscas una talla específica, un largo distinto de cadena o un diseño contemporáneo agotado en catálogo? Trabajamos bajo solicitud directa con nuestros talleres aliados en Taxco.
+              </p>
+            </div>
+
+            <div class="custom-orders-grid">
+              <div data-reveal>
+                <div class="steps-list">
+                  <div class="step-row">
+                    <span class="step-row__num">01</span>
+                    <div>
+                      <h2 class="step-row__title">Compártenos tu idea o referencia</h2>
+                      <p class="step-row__desc">
+                        Indícanos el tipo de pieza, talla aproximada o presupuesto deseado desde el formulario o por WhatsApp Business.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="step-row">
+                    <span class="step-row__num">02</span>
+                    <div>
+                      <h2 class="step-row__title">Cotizamos gramaje y tiempo en Taxco</h2>
+                      <p class="step-row__desc">
+                        En menos de 2 horas hábiles confirmamos disponibilidad con taller, peso estimado en plata Ley .925 y fecha de entrega (5 a 7 días hábiles).
+                      </p>
+                    </div>
+                  </div>
+                  <div class="step-row">
+                    <span class="step-row__num">03</span>
+                    <div>
+                      <h2 class="step-row__title">Confirmas con 50% de anticipo</h2>
+                      <p class="step-row__desc">
+                        Apartas la pieza mediante SPEI o Mercado Pago y liquidas el 50% restante al recibirla verificada en Cuernavaca.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <form id="custom-order-form" class="form-panel" data-reveal style="--reveal-delay: 120ms" novalidate>
+                <h2 style="font-size: 1.2rem">Solicitar cotización personalizada</h2>
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label for="co-name" class="field__label">Nombre completo</label>
+                    <input id="co-name" name="name" type="text" class="field__input" required placeholder="Ej. Mariana Ortega" />
+                  </div>
+                  <div class="field">
+                    <label for="co-whatsapp" class="field__label">WhatsApp de contacto</label>
+                    <input id="co-whatsapp" name="whatsapp" type="tel" class="field__input" required placeholder="777 000 0000" />
+                  </div>
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label for="co-type" class="field__label">Tipo de pieza</label>
+                    <select id="co-type" name="pieceType" class="field__select" required>
+                      <option value="Anillo en talla especial">Anillo en talla especial</option>
+                      <option value="Huggies o aretes">Huggies o aretes</option>
+                      <option value="Cadena o collar a medida">Cadena o collar a medida</option>
+                      <option value="Pulsera o brazalete">Pulsera o brazalete</option>
+                      <option value="Dije o grabado personalizado">Dije o grabado personalizado</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="co-budget" class="field__label">Presupuesto aproximado (MXN)</label>
+                    <select id="co-budget" name="budget" class="field__select" required>
+                      <option value="$450 – $750 MXN">$450 – $750 MXN</option>
+                      <option value="$751 – $1,200 MXN">$751 – $1,200 MXN</option>
+                      <option value="Más de $1,200 MXN">Más de $1,200 MXN</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="co-date" class="field__label">Fecha deseada (opcional)</label>
+                  <input id="co-date" name="desiredDate" type="date" class="field__input" />
+                </div>
+
+                <div class="field">
+                  <label for="co-notes" class="field__label">Descripción o referencia</label>
+                  <textarea
+                    id="co-notes"
+                    name="notes"
+                    class="field__textarea"
+                    required
+                    placeholder="Describe el diseño, largo en centímetros, talla de anillo o si es para obsequio."
+                  ></textarea>
+                </div>
+
+                <label class="field__checkbox">
+                  <input type="checkbox" id="co-privacy" required />
+                  <span>
+                    He leído y acepto el
+                    <a href="legal/aviso-privacidad.html" style="text-decoration: underline; color: var(--color-burgundy)">Aviso de Privacidad Integral (LFPDPPP)</a>
+                    para recibir mi cotización.
+                  </span>
+                </label>
+
+                <p id="co-feedback" class="field__error" hidden></p>
+
+                <button type="submit" class="btn btn-primary btn--full">
+                  Enviar solicitud por WhatsApp Business
+                </button>
+                <p style="font-size: var(--text-xs); color: var(--color-muted); text-align: center">
+                  Atención humana 1 a 1 · Tiempo de respuesta menor a 2 horas hábiles.
+                </p>
+              </form>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- ==================================================================
+           VISTA 5: VERIFICACIÓN PLATA LEY .925 Y GUÍA DE CUIDADOS
+           ================================================================== -->
+      <section id="view-plata-925" class="view-section" data-view="plata-925" hidden>
+        <div class="section-breadcrumb">
+          <div class="container section-breadcrumb__inner">
+            <span>Inicio / Verificación Plata Ley .925</span>
+            <button type="button" class="btn-link" style="min-height: auto" data-route="inicio">
+              &larr; Volver a Inicio
+            </button>
+          </div>
+        </div>
+
+        <section id="plata-925" class="section section--bone" aria-labelledby="authenticity-heading">
+          <div class="container">
+            <div class="section-header" data-reveal>
+              <p class="eyebrow">Transparencia Técnica · NOM-033-SCFI-1994</p>
+              <h1 id="authenticity-heading" class="section-title">
+                Verificación Taxco .925 y Guía de Cuidado
+              </h1>
+              <p class="section-lead">
+                Cada pieza se revisa al 100% en broches, soldaduras, gramaje y quintado .925 antes de salir de Taxco hacia Cuernavaca.
+              </p>
+            </div>
+
+            <div class="authenticity-grid">
+              <div class="hallmark-viewer" data-reveal="curtain">
+                <div
+                  id="hallmark-stage"
+                  class="hallmark-viewer__stage"
+                  role="button"
+                  tabindex="0"
+                  aria-label="Acercar lupa sobre el sello quintado 925 Taxco"
+                >
+                  <img
+                    src="assets/img/products/taxco-stamp-925.webp?v=20261202"
+                    alt="Toma macro del quintado auténtico 925 TAXCO grabado sobre plata sólida"
+                    class="hallmark-viewer__img"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="hallmark-viewer__caption">
+                  <span>Sello real de ley 925/1000 · Inspección 100% por lote</span>
+                  <button type="button" id="toggle-hallmark-zoom" class="btn-link" style="min-height: 36px">
+                    Activar lupa macro
+                  </button>
+                </div>
+              </div>
+
+              <div data-reveal style="--reveal-delay: 120ms">
+                <h2 style="font-size: 1.35rem; margin-bottom: 0.85rem">
+                  ¿Por qué elegir Plata Ley .925 frente a sustitutos?
+                </h2>
+                <p style="color: var(--color-muted); margin-bottom: 1.25rem">
+                  A diferencia de la bisutería con baño metálico o el acero genérico, la plata esterlina Ley .925 contiene 92.5% de plata pura aleada con 7.5% de cobre para brindar firmeza estructural, valor intrínseco duradero y contacto amable con pieles sensibles.
+                </p>
+                <div class="steps-list">
+                  <div class="step-row" style="padding-block: 0.9rem">
+                    <span class="step-row__num" style="font-size: 1.1rem">925</span>
+                    <div>
+                      <h3 class="step-row__title" style="font-size: 0.95rem">Quintado oficial legible</h3>
+                      <p class="step-row__desc">
+                        Grabado físico en broches, postes o interior del aro conforme a la norma mexicana NOM-033-SCFI-1994.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="step-row" style="padding-block: 0.9rem">
+                    <span class="step-row__num" style="font-size: 1.1rem">100%</span>
+                    <div>
+                      <h3 class="step-row__title" style="font-size: 0.95rem">Gramaje declarado en ficha</h3>
+                      <p class="step-row__desc">
+                        Publicamos el peso exacto en gramos y medidas reales para que conozcas el cuerpo sólido de cada joya antes de comprar.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="table-scroll" data-reveal aria-label="Tabla comparativa de materiales">
+              <table class="comparison-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Criterio técnico</th>
+                    <th scope="col" class="is-picasso">Plata Ley .925 Picasso</th>
+                    <th scope="col">Acero Inoxidable</th>
+                    <th scope="col">Bisutería / Baño</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Composición y valor real</th>
+                    <td class="is-picasso">Metal precioso sólido (92.5% plata pura de Taxco)</td>
+                    <td>Aleación industrial sin valor precioso</td>
+                    <td>Aleación base (latón/zamak) con capa micrométrica</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Durabilidad del acabado</th>
+                    <td class="is-picasso">De por vida; recuperable con paño suave sin pelarse</td>
+                    <td>Resiste agua, pero el baño dorado suele opacarse</td>
+                    <td>El recubrimiento se desgasta tras pocos meses</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Reacción en piel sensible</th>
+                    <td class="is-picasso">Hipoalergénica y libre de níquel</td>
+                    <td>Puede contener trazas de níquel en aleaciones bajas</td>
+                    <td>Suele pigmentar la piel de verde o causar irritación</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Sello de quintado</th>
+                    <td class="is-picasso">Marcaje .925 verificable + tarjeta de autenticidad</td>
+                    <td>Sin marcaje oficial de metal precioso</td>
+                    <td>Sin certificación de ley</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Mantenimiento</th>
+                    <td class="is-picasso">Paño seco y resguardo en estuche Burgundy Luxury</td>
+                    <td>Limpieza simple, no admite re-pulido artesanal</td>
+                    <td>No es reparable ni restaurable</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="care-accordion" id="care-accordion" data-reveal>
+              <h2 style="font-size: 1.2rem; padding-top: 2rem; padding-bottom: 0.75rem">
+                Cómo cuidar tu plata .925 en el clima de Cuernavaca
+              </h2>
+
+              <div class="accordion-item">
+                <button type="button" class="accordion-trigger" aria-expanded="true">
+                  <span>1. ¿Por qué puede oscurecerse superficialmente la plata auténtica?</span>
+                  <span>−</span>
+                </button>
+                <div class="accordion-panel">
+                  <p>
+                    La plata genuina reacciona naturalmente con el azufre del ambiente, el sudor o ciertos cosméticos formando una pátina superficial. No es corrosión ni defecto: es señal de autenticidad y se limpia en segundos con un paño seco para plata.
+                  </p>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <button type="button" class="accordion-trigger" aria-expanded="false">
+                  <span>2. Cómo guardarla en tu estuche Burgundy Luxury</span>
+                  <span>+</span>
+                </button>
+                <div class="accordion-panel" hidden>
+                  <p>
+                    Limpia la pieza con un paño de microfibra seco después de usarla y guárdala por separado dentro de su estuche rígido Burgundy Luxury cerrado, lejos de humedad del baño y exposición directa al sol.
+                  </p>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <button type="button" class="accordion-trigger" aria-expanded="false">
+                  <span>3. Qué evitar para conservar el pulido espejo</span>
+                  <span>+</span>
+                </button>
+                <div class="accordion-panel" hidden>
+                  <p>
+                    Aplica perfume, crema corporal o bloqueador antes de colocarte tus cadenas o huggies. Retira tus anillos al nadar en alberca con cloro o al manipular limpiadores domésticos.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- ==================================================================
+           VISTA 6: CUERNAVACA (BURGUNDY LUXURY, ENTREGAS Y TESTIMONIOS)
+           ================================================================== -->
+      <section id="view-cuernavaca" class="view-section" data-view="cuernavaca" hidden>
+        <div class="section-breadcrumb">
+          <div class="container section-breadcrumb__inner">
+            <span>Inicio / Cuernavaca y Testimonios</span>
+            <button type="button" class="btn-link" style="min-height: auto" data-route="inicio">
+              &larr; Volver a Inicio
+            </button>
+          </div>
+        </div>
+
+        <section id="cuernavaca" class="section section--bone" aria-labelledby="cuernavaca-heading">
+          <div class="container">
+            <div class="split-50">
+              <div class="packaging-frame" data-reveal="curtain">
                 <img
-                  src="assets/img/products/taxco-stamp-925.webp?v=20261202"
-                  alt="Toma macro del quintado auténtico 925 TAXCO grabado sobre plata sólida"
-                  class="hallmark-viewer__img"
+                  src="assets/img/packaging/estuche-burgundy.webp?v=20261202"
+                  alt="Estuche rígido Burgundy Luxury y bolsa de entrega de Joyería Picasso con joyería de plata .925"
+                  class="packaging-frame__img"
                   loading="lazy"
                 />
-              </div>
-              <div class="hallmark-viewer__caption">
-                <span>Sello real de ley 925/1000 · Inspección 100% por lote</span>
-                <button type="button" id="toggle-hallmark-zoom" class="btn-link" style="min-height: 36px">
-                  Activar lupa macro
-                </button>
-              </div>
-            </div>
-
-            <div>
-              <h3 style="font-size: 1.35rem; margin-bottom: 0.85rem">
-                ¿Por qué elegir Plata Ley .925 frente a sustitutos?
-              </h3>
-              <p style="color: var(--color-muted); margin-bottom: 1.25rem">
-                A diferencia de la bisutería con baño metálico o el acero genérico, la plata esterlina Ley .925 contiene 92.5% de plata pura aleada con 7.5% de cobre para brindar firmeza estructural, valor intrínseco duradero y contacto amable con pieles sensibles.
-              </p>
-              <div class="steps-list">
-                <div class="step-row" style="padding-block: 0.9rem">
-                  <span class="step-row__num" style="font-size: 1.1rem">925</span>
-                  <div>
-                    <h4 class="step-row__title" style="font-size: 0.95rem">Quintado oficial legible</h4>
-                    <p class="step-row__desc">
-                      Grabado físico en broches, postes o interior del aro conforme a la norma mexicana NOM-033-SCFI-1994.
-                    </p>
-                  </div>
-                </div>
-                <div class="step-row" style="padding-block: 0.9rem">
-                  <span class="step-row__num" style="font-size: 1.1rem">100%</span>
-                  <div>
-                    <h4 class="step-row__title" style="font-size: 0.95rem">Gramaje declarado en ficha</h4>
-                    <p class="step-row__desc">
-                      Publicamos el peso exacto en gramos y medidas reales para que conozcas el cuerpo sólido de cada joya antes de comprar.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Tabla Comparativa 3 Columnas -->
-          <div class="table-scroll" aria-label="Tabla comparativa de materiales">
-            <table class="comparison-table">
-              <thead>
-                <tr>
-                  <th scope="col">Criterio técnico</th>
-                  <th scope="col" class="is-picasso">Plata Ley .925 Picasso</th>
-                  <th scope="col">Acero Inoxidable</th>
-                  <th scope="col">Bisutería / Baño</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">Composición y valor real</th>
-                  <td class="is-picasso">Metal precioso sólido (92.5% plata pura de Taxco)</td>
-                  <td>Aleación industrial sin valor precioso</td>
-                  <td>Aleación base (latón/zamak) con capa micrométrica</td>
-                </tr>
-                <tr>
-                  <th scope="row">Durabilidad del acabado</th>
-                  <td class="is-picasso">De por vida; recuperable con paño suave sin pelarse</td>
-                  <td>Resiste agua, pero el baño dorado suele opacarse</td>
-                  <td>El recubrimiento se desgasta tras pocos meses</td>
-                </tr>
-                <tr>
-                  <th scope="row">Reacción en piel sensible</th>
-                  <td class="is-picasso">Hipoalergénica y libre de níquel</td>
-                  <td>Puede contener trazas de níquel en aleaciones bajas</td>
-                  <td>Suele pigmentar la piel de verde o causar irritación</td>
-                </tr>
-                <tr>
-                  <th scope="row">Sello de quintado</th>
-                  <td class="is-picasso">Marcaje .925 verificable + tarjeta de autenticidad</td>
-                  <td>Sin marcaje oficial de metal precioso</td>
-                  <td>Sin certificación de ley</td>
-                </tr>
-                <tr>
-                  <th scope="row">Mantenimiento</th>
-                  <td class="is-picasso">Paño seco y resguardo en estuche Burgundy Luxury</td>
-                  <td>Limpieza simple, no admite re-pulido artesanal</td>
-                  <td>No es reparable ni restaurable</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <!-- Acordeón Interactivo Guía de Cuidado de tu Plata -->
-          <div class="care-accordion" id="care-accordion">
-            <h3 style="font-size: 1.2rem; padding-top: 2rem; padding-bottom: 0.75rem">
-              Cómo cuidar tu plata .925 en el clima de Cuernavaca
-            </h3>
-
-            <div class="accordion-item">
-              <button type="button" class="accordion-trigger" aria-expanded="true">
-                <span>1. ¿Por qué puede oscurecerse superficialmente la plata auténtica?</span>
-                <span>+</span>
-              </button>
-              <div class="accordion-panel">
-                <p>
-                  La plata genuina reacciona naturalmente con el azufre del ambiente, el sudor o ciertos cosméticos formando una pátina superficial. No es corrosión ni defecto: es señal de autenticidad y se limpia en segundos con un paño seco para plata.
+                <p class="packaging-frame__note">
+                  Cada compra incluye estuche rígido Burgundy Luxury reutilizable (compromiso LGPGIR de resguardo durable para evitar humedad y reducir desechables), tarjeta de autenticidad .925 y guía de cuidados.
                 </p>
               </div>
-            </div>
 
-            <div class="accordion-item">
-              <button type="button" class="accordion-trigger" aria-expanded="false">
-                <span>2. Cómo guardarla en tu estuche Burgundy Luxury</span>
-                <span>+</span>
-              </button>
-              <div class="accordion-panel" hidden>
-                <p>
-                  Limpia la pieza con un paño de microfibra seco después de usarla y guárdala por separado dentro de su estuche rígido Burgundy Luxury cerrado, lejos de humedad del baño y exposición directa al sol.
+              <div data-reveal style="--reveal-delay: 120ms">
+                <p class="eyebrow">Logística Local Segura · Morelos</p>
+                <h1 id="cuernavaca-heading" class="section-title" style="margin-top: 0.4rem">
+                  Empaque Burgundy Luxury &amp; Entregas en Cuernavaca
+                </h1>
+                <p class="section-lead" style="margin-top: 0.85rem">
+                  Entregamos personalmente en puntos públicos vigilados de Cuernavaca y ofrecemos envío local programado en zona conurbada (Jiutepec y Temixco), sin costo a partir de $950 MXN.
                 </p>
-              </div>
-            </div>
 
-            <div class="accordion-item">
-              <button type="button" class="accordion-trigger" aria-expanded="false">
-                <span>3. Qué evitar para conservar el pulido espejo</span>
-                <span>+</span>
-              </button>
-              <div class="accordion-panel" hidden>
-                <p>
-                  Aplica perfume, crema corporal o bloqueador antes de colocarte tus cadenas o huggies. Retira tus anillos al nadar en alberca con cloro o al manipular limpiadores domésticos.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+                <div class="pickup-points-list">
+                  <div class="pickup-point">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25">
+                      <path d="M12 20.25s6-5.25 6-10.25a6 6 0 1 0-12 0c0 5 6 10.25 6 10.25Z" />
+                      <circle cx="12" cy="10" r="2.25" />
+                    </svg>
+                    <div>
+                      <strong>Plaza Averanda (Acceso principal / Zona vigilada)</strong>
+                      <p style="font-size: var(--text-xs); color: var(--color-muted)">
+                        Lunes a sábado · 11:30 a 18:30 h · Confirmación previa de cita sin costo de envío.
+                      </p>
+                    </div>
+                  </div>
 
-      <!-- 6. PEDIDOS ESPECIALES DE TAXCO (ANTICIPO 50%) -->
-      <section id="pedidos-especiales" class="section section--ivory" aria-labelledby="custom-orders-heading">
-        <div class="container">
-          <div class="section-header">
-            <p class="eyebrow">A la medida sin espera excesiva</p>
-            <h2 id="custom-orders-heading" class="section-title">Pedidos Especiales de Taxco</h2>
-            <p class="section-lead">
-              ¿Buscas una talla específica, un largo distinto de cadena o un diseño contemporáneo agotado en catálogo? Trabajamos bajo solicitud directa con nuestros talleres aliados en Taxco.
-            </p>
-          </div>
+                  <div class="pickup-point">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25">
+                      <path d="M12 20.25s6-5.25 6-10.25a6 6 0 1 0-12 0c0 5 6 10.25 6 10.25Z" />
+                      <circle cx="12" cy="10" r="2.25" />
+                    </svg>
+                    <div>
+                      <strong>Galerías Cuernavaca &amp; Centro Histórico (Plaza de Armas)</strong>
+                      <p style="font-size: var(--text-xs); color: var(--color-muted)">
+                        Horarios diurnos acordados · Verificas tu pieza y quintado .925 en el momento.
+                      </p>
+                    </div>
+                  </div>
 
-          <div class="custom-orders-grid">
-            <div>
-              <div class="steps-list">
-                <div class="step-row">
-                  <span class="step-row__num">01</span>
-                  <div>
-                    <h3 class="step-row__title">Compártenos tu idea o referencia</h3>
-                    <p class="step-row__desc">
-                      Indícanos el tipo de pieza, talla aproximada o presupuesto deseado desde el formulario o por WhatsApp Business.
-                    </p>
+                  <div class="pickup-point">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25">
+                      <path d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5v-7Z" />
+                      <path d="M4 8.5 12 13l8-4.5" />
+                      <path d="M12 13v7" />
+                    </svg>
+                    <div>
+                      <strong>Envío a domicilio en Cuernavaca, Jiutepec y Temixco</strong>
+                      <p style="font-size: var(--text-xs); color: var(--color-muted)">
+                        Sin costo en pedidos desde $950 MXN (sets y combinaciones). Tarifa local de $65 MXN en compras menores.
+                      </p>
+                    </div>
                   </div>
                 </div>
-                <div class="step-row">
-                  <span class="step-row__num">02</span>
-                  <div>
-                    <h3 class="step-row__title">Cotizamos gramaje y tiempo en Taxco</h3>
-                    <p class="step-row__desc">
-                      En menos de 2 horas hábiles confirmamos disponibilidad con taller, peso estimado en plata Ley .925 y fecha de entrega (5 a 7 días hábiles).
-                    </p>
-                  </div>
-                </div>
-                <div class="step-row">
-                  <span class="step-row__num">03</span>
-                  <div>
-                    <h3 class="step-row__title">Confirmas con 50% de anticipo</h3>
-                    <p class="step-row__desc">
-                      Apartas la pieza mediante SPEI o Mercado Pago y liquidas el 50% restante al recibirla verificada en Cuernavaca.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
 
-            <form id="custom-order-form" class="form-panel" novalidate>
-              <h3 style="font-size: 1.2rem">Solicitar cotización personalizada</h3>
-              <div class="form-grid-2">
-                <div class="field">
-                  <label for="co-name" class="field__label">Nombre completo</label>
-                  <input id="co-name" name="name" type="text" class="field__input" required placeholder="Ej. Mariana Ortega" />
-                </div>
-                <div class="field">
-                  <label for="co-whatsapp" class="field__label">WhatsApp de contacto</label>
-                  <input id="co-whatsapp" name="whatsapp" type="tel" class="field__input" required placeholder="777 000 0000" />
-                </div>
-              </div>
-
-              <div class="form-grid-2">
-                <div class="field">
-                  <label for="co-type" class="field__label">Tipo de pieza</label>
-                  <select id="co-type" name="pieceType" class="field__select" required>
-                    <option value="Anillo en talla especial">Anillo en talla especial</option>
-                    <option value="Huggies o aretes">Huggies o aretes</option>
-                    <option value="Cadena o collar a medida">Cadena o collar a medida</option>
-                    <option value="Pulsera o brazalete">Pulsera o brazalete</option>
-                    <option value="Dije o grabado personalizado">Dije o grabado personalizado</option>
-                  </select>
-                </div>
-                <div class="field">
-                  <label for="co-budget" class="field__label">Presupuesto aproximado (MXN)</label>
-                  <select id="co-budget" name="budget" class="field__select" required>
-                    <option value="$450 – $750 MXN">$450 – $750 MXN</option>
-                    <option value="$751 – $1,200 MXN">$751 – $1,200 MXN</option>
-                    <option value="Más de $1,200 MXN">Más de $1,200 MXN</option>
-                  </select>
-                </div>
-              </div>
-
-              <div class="field">
-                <label for="co-date" class="field__label">Fecha deseada (opcional)</label>
-                <input id="co-date" name="desiredDate" type="date" class="field__input" />
-              </div>
-
-              <div class="field">
-                <label for="co-notes" class="field__label">Descripción o referencia</label>
-                <textarea
-                  id="co-notes"
-                  name="notes"
-                  class="field__textarea"
-                  required
-                  placeholder="Describe el diseño, largo en centímetros, talla de anillo o si es para obsequio."
-                ></textarea>
-              </div>
-
-              <label class="field__checkbox">
-                <input type="checkbox" id="co-privacy" required />
-                <span>
-                  He leído y acepto el
-                  <a href="legal/aviso-privacidad.html" style="text-decoration: underline; color: var(--color-burgundy)">
-                    Aviso de Privacidad Integral (LFPDPPP)
+                <div style="margin-top: 1.5rem">
+                  <a href="legal/envios-entregas.html" class="btn-link">
+                    Consultar protocolo completo de entregas y anticipos
                   </a>
-                  para recibir mi cotización.
-                </span>
-              </label>
-
-              <p id="co-feedback" class="field__error" hidden></p>
-
-              <button type="submit" class="btn btn-primary btn--full">
-                Enviar solicitud por WhatsApp Business
-              </button>
-              <p style="font-size: var(--text-xs); color: var(--color-muted); text-align: center">
-                Atención humana 1 a 1 · Tiempo de respuesta menor a 2 horas hábiles.
-              </p>
-            </form>
-          </div>
-        </div>
-      </section>
-
-      <!-- 7. EXPERIENCIA BURGUNDY LUXURY & ENTREGAS SEGURAS EN CUERNAVACA -->
-      <section id="cuernavaca" class="section section--bone" aria-labelledby="cuernavaca-heading">
-        <div class="container">
-          <div class="split-50">
-            <div class="packaging-frame">
-              <img
-                src="assets/img/packaging/estuche-burgundy.webp?v=20261202"
-                alt="Estuche rígido Burgundy Luxury y bolsa de entrega de Joyería Picasso con joyería de plata .925"
-                class="packaging-frame__img"
-                loading="lazy"
-              />
-              <p class="packaging-frame__note">
-                Cada compra incluye estuche rígido Burgundy Luxury reutilizable (compromiso LGPGIR de resguardo durable para evitar humedad y reducir desechables), tarjeta de autenticidad .925 y guía de cuidados.
-              </p>
-            </div>
-
-            <div>
-              <p class="eyebrow">Logística Local Segura · Morelos</p>
-              <h2 id="cuernavaca-heading" class="section-title" style="margin-top: 0.4rem">
-                Empaque Burgundy Luxury &amp; Entregas en Cuernavaca
-              </h2>
-              <p class="section-lead" style="margin-top: 0.85rem">
-                Entregamos personalmente en puntos públicos vigilados de Cuernavaca y ofrecemos envío local programado en zona conurbada (Jiutepec y Temixco), sin costo a partir de $950 MXN.
-              </p>
-
-              <div class="pickup-points-list">
-                <div class="pickup-point">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25">
-                    <path d="M12 20.25s6-5.25 6-10.25a6 6 0 1 0-12 0c0 5 6 10.25 6 10.25Z" />
-                    <circle cx="12" cy="10" r="2.25" />
-                  </svg>
-                  <div>
-                    <strong>Plaza Averanda (Acceso principal / Zona vigilada)</strong>
-                    <p style="font-size: var(--text-xs); color: var(--color-muted)">
-                      Lunes a sábado · 11:30 a 18:30 h · Confirmación previa de cita sin costo de envío.
-                    </p>
-                  </div>
-                </div>
-
-                <div class="pickup-point">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25">
-                    <path d="M12 20.25s6-5.25 6-10.25a6 6 0 1 0-12 0c0 5 6 10.25 6 10.25Z" />
-                    <circle cx="12" cy="10" r="2.25" />
-                  </svg>
-                  <div>
-                    <strong>Galerías Cuernavaca &amp; Centro Histórico (Plaza de Armas)</strong>
-                    <p style="font-size: var(--text-xs); color: var(--color-muted)">
-                      Horarios diurnos acordados · Verificas tu pieza y quintado .925 en el momento.
-                    </p>
-                  </div>
-                </div>
-
-                <div class="pickup-point">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25">
-                    <path d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5v-7Z" />
-                    <path d="M4 8.5 12 13l8-4.5" />
-                    <path d="M12 13v7" />
-                  </svg>
-                  <div>
-                    <strong>Envío a domicilio en Cuernavaca, Jiutepec y Temixco</strong>
-                    <p style="font-size: var(--text-xs); color: var(--color-muted)">
-                      Sin costo en pedidos desde $950 MXN (sets y combinaciones). Tarifa local de $65 MXN en compras menores.
-                    </p>
-                  </div>
                 </div>
               </div>
-
-              <div style="margin-top: 1.5rem">
-                <a href="legal/envios-entregas.html" class="btn-link">
-                  Consultar protocolo completo de entregas y anticipos
-                </a>
-              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- 8. PRUEBA SOCIAL REAL -->
-      <section id="testimonios" class="section section--ivory" aria-labelledby="reviews-heading">
-        <div class="container">
-          <div class="section-header section-header--split">
-            <div>
-              <p class="eyebrow">Comunidad @joyeria.picasso</p>
-              <h2 id="reviews-heading" class="section-title">Clientes en Cuernavaca</h2>
-              <p class="section-lead">
-                Reseñas autorizadas sobre acabado, puntualidad en entrega y durabilidad real de nuestras piezas en plata Ley .925.
-              </p>
-            </div>
-            <a
-              href="https://www.instagram.com/joyeria.picasso/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-link"
-            >
-              Seguir @joyeria.picasso
-            </a>
-          </div>
-
-          <div id="reviews-grid" class="reviews-grid"></div>
-        </div>
-      </section>
-
-      <!-- Franja de 4 pilares (inspirada en barra estructural Pandora con hairlines) -->
-      <section class="section--warm" style="border-bottom: var(--border-hairline); padding-block: 2.5rem" aria-label="Compromisos Joyería Picasso">
-        <div class="container">
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.5rem">
-            <div style="display: flex; align-items: flex-start; gap: 0.75rem">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5A0F1A" stroke-width="1.25" style="flex-shrink: 0">
-                <path d="M12 3.25 4.75 6.4v5.35c0 4.65 3.1 8.55 7.25 9.5 4.15-.95 7.25-4.85 7.25-9.5V6.4L12 3.25Z" />
-                <path d="m9.25 12 2 2 3.75-4" />
-              </svg>
+        <section id="testimonios" class="section section--ivory" aria-labelledby="reviews-heading">
+          <div class="container">
+            <div class="section-header section-header--split" data-reveal>
               <div>
-                <strong style="font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase">Plata Ley .925 Real</strong>
-                <p style="font-size: 0.75rem; color: var(--color-muted)">Quintado y gramaje verificado NOM-033.</p>
+                <p class="eyebrow">Comunidad @joyeria.picasso</p>
+                <h2 id="reviews-heading" class="section-title">Clientes en Cuernavaca</h2>
+                <p class="section-lead">
+                  Reseñas autorizadas sobre acabado, puntualidad en entrega y durabilidad real de nuestras piezas en plata Ley .925.
+                </p>
               </div>
+              <a href="https://www.instagram.com/joyeria.picasso/" target="_blank" rel="noopener noreferrer" class="btn-link">
+                Seguir @joyeria.picasso
+              </a>
             </div>
-            <div style="display: flex; align-items: flex-start; gap: 0.75rem">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5A0F1A" stroke-width="1.25" style="flex-shrink: 0">
-                <path d="M12 20.25s6-5.25 6-10.25a6 6 0 1 0-12 0c0 5 6 10.25 6 10.25Z" />
-                <circle cx="12" cy="10" r="2.25" />
-              </svg>
-              <div>
-                <strong style="font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase">Entregas en Cuernavaca</strong>
-                <p style="font-size: 0.75rem; color: var(--color-muted)">Envío local gratis desde $950 MXN o puntos seguros.</p>
-              </div>
-            </div>
-            <div style="display: flex; align-items: flex-start; gap: 0.75rem">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5A0F1A" stroke-width="1.25" style="flex-shrink: 0">
-                <path d="M4 19V5h16v11H8l-4 3Z" />
-              </svg>
-              <div>
-                <strong style="font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase">Asesoría &lt; 2 h hábiles</strong>
-                <p style="font-size: 0.75rem; color: var(--color-muted)">Atención directa 1 a 1 en WhatsApp Business.</p>
-              </div>
-            </div>
-            <div style="display: flex; align-items: flex-start; gap: 0.75rem">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5A0F1A" stroke-width="1.25" style="flex-shrink: 0">
-                <path d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5v-7Z" />
-                <path d="M4 8.5 12 13l8-4.5" />
-                <path d="M12 13v7" />
-              </svg>
-              <div>
-                <strong style="font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase">Estuche Burgundy Luxury</strong>
-                <p style="font-size: 0.75rem; color: var(--color-muted)">Presentación rígida con tarjeta de autenticidad.</p>
-              </div>
-            </div>
+
+            <div id="reviews-grid" class="reviews-grid"></div>
           </div>
-        </div>
-      </section>
-
-      <!-- 9. CLUB DE FECHAS ESPECIALES (CAPTURA CRM LIGERA) -->
-      <section id="club-fechas" class="club-banner" aria-labelledby="club-heading">
-        <div class="container">
-          <div class="club-card">
-            <div>
-              <p class="eyebrow">Concierge de Regalos · CRM Picasso</p>
-              <h2 id="club-heading" class="section-title" style="margin-top: 0.4rem">
-                Nunca olvides una fecha especial
-              </h2>
-              <p class="section-lead" style="margin-top: 0.85rem">
-                Registra un cumpleaños o aniversario y recibe un recordatorio discreto con 7 días de anticipación junto con sugerencias curadas en tu presupuesto ideal.
-              </p>
-            </div>
-
-            <form id="crm-club-form" style="display: flex; flex-direction: column; gap: 1rem" novalidate>
-              <div class="form-grid-2">
-                <div class="field">
-                  <label for="club-name" class="field__label">Tu nombre</label>
-                  <input id="club-name" name="name" type="text" class="field__input" required placeholder="Ej. Sofía Alarcón" />
-                </div>
-                <div class="field">
-                  <label for="club-contact" class="field__label">WhatsApp o correo</label>
-                  <input id="club-contact" name="contact" type="text" class="field__input" required placeholder="777 000 0000 o correo" />
-                </div>
-              </div>
-
-              <div class="form-grid-2">
-                <div class="field">
-                  <label for="club-occasion" class="field__label">Ocasión</label>
-                  <select id="club-occasion" name="occasion" class="field__select">
-                    <option value="Cumpleaños">Cumpleaños</option>
-                    <option value="Aniversario">Aniversario</option>
-                    <option value="Graduación o fecha especial">Graduación o fecha especial</option>
-                  </select>
-                </div>
-                <div class="field">
-                  <label for="club-date" class="field__label">Fecha a recordar</label>
-                  <input id="club-date" name="date" type="date" class="field__input" required />
-                </div>
-              </div>
-
-              <label class="field__checkbox">
-                <input type="checkbox" id="club-privacy" required />
-                <span>
-                  Autorizo el uso de mis datos exclusivamente para recordatorios conforme al
-                  <a href="legal/aviso-privacidad.html" style="text-decoration: underline; color: var(--color-burgundy)">Aviso de Privacidad</a>.
-                </span>
-              </label>
-
-              <div id="club-feedback" class="field__error" hidden></div>
-              <div id="club-success" class="badge badge--ok" hidden style="padding: 0.75rem; justify-content: flex-start; text-transform: none; letter-spacing: normal"></div>
-
-              <button type="submit" class="btn btn-primary">
-                Registrar fecha especial
-              </button>
-            </form>
-          </div>
-        </div>
+        </section>
       </section>
     </main>
 
@@ -960,11 +1329,12 @@
           <div>
             <h3 class="footer-col__title">Explorar</h3>
             <ul class="footer-links">
-              <li><a href="#catalogo">Catálogo Plata .925</a></li>
-              <li><a href="#sets">Arma tu Set</a></li>
-              <li><a href="#pedidos-especiales">Pedidos Especiales Taxco</a></li>
-              <li><a href="#plata-925">Verificación y Cuidados</a></li>
-              <li><a href="#club-fechas">Club de Fechas Especiales</a></li>
+              <li><a href="#inicio" data-route="inicio">Inicio</a></li>
+              <li><a href="#catalogo" data-route="catalogo">Catálogo Plata .925</a></li>
+              <li><a href="#sets" data-route="sets">Arma tu Set</a></li>
+              <li><a href="#pedidos-especiales" data-route="pedidos-especiales">Pedidos Especiales Taxco</a></li>
+              <li><a href="#plata-925" data-route="plata-925">Verificación y Cuidados</a></li>
+              <li><a href="#cuernavaca" data-route="cuernavaca">Entregas Cuernavaca</a></li>
             </ul>
           </div>
 
@@ -989,30 +1359,12 @@
                 Lunes a sábado · 10:00 a 19:00 h
                 <span class="footer-contact-muted">Respuesta WhatsApp &lt; 2 horas hábiles</span>
               </div>
-              <div class="footer-contact-item">
-                contacto@joyeriapicasso.mx
-              </div>
+              <div class="footer-contact-item">contacto@joyeriapicasso.mx</div>
             </div>
             <div class="footer-socials">
-              <a
-                href="https://www.instagram.com/joyeria.picasso/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="footer-social-link"
-              >
-                Instagram
-              </a>
-              <a
-                href="https://www.facebook.com/joyeriapicasso.cuernavaca/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="footer-social-link"
-              >
-                Facebook
-              </a>
-              <a href="#pedidos-especiales" id="footer-wa-link" class="footer-social-link">
-                WhatsApp
-              </a>
+              <a href="https://www.instagram.com/joyeria.picasso/" target="_blank" rel="noopener noreferrer" class="footer-social-link">Instagram</a>
+              <a href="https://www.facebook.com/joyeriapicasso.cuernavaca/" target="_blank" rel="noopener noreferrer" class="footer-social-link">Facebook</a>
+              <a href="#pedidos-especiales" id="footer-wa-link" class="footer-social-link">WhatsApp</a>
             </div>
           </div>
         </div>
@@ -1054,12 +1406,12 @@
       </div>
       <div class="drawer__body">
         <nav aria-label="Navegación móvil" style="display: flex; flex-direction: column">
-          <a href="#catalogo" class="mobile-nav-link" style="padding: 1rem 0; border-bottom: var(--border-hairline); font-family: var(--font-display); font-size: 1.15rem">Catálogo Plata .925</a>
-          <a href="#sets" class="mobile-nav-link" style="padding: 1rem 0; border-bottom: var(--border-hairline); font-family: var(--font-display); font-size: 1.15rem">Arma tu Set</a>
-          <a href="#pedidos-especiales" class="mobile-nav-link" style="padding: 1rem 0; border-bottom: var(--border-hairline); font-family: var(--font-display); font-size: 1.15rem">Pedidos Especiales Taxco</a>
-          <a href="#plata-925" class="mobile-nav-link" style="padding: 1rem 0; border-bottom: var(--border-hairline); font-family: var(--font-display); font-size: 1.15rem">Verificación .925 y Cuidado</a>
-          <a href="#cuernavaca" class="mobile-nav-link" style="padding: 1rem 0; border-bottom: var(--border-hairline); font-family: var(--font-display); font-size: 1.15rem">Entregas en Cuernavaca</a>
-          <a href="#club-fechas" class="mobile-nav-link" style="padding: 1rem 0; border-bottom: var(--border-hairline); font-family: var(--font-display); font-size: 1.15rem">Club Fechas Especiales</a>
+          <a href="#inicio" class="mobile-nav-link" data-route="inicio" style="padding: 1rem 0; border-bottom: var(--border-hairline); font-family: var(--font-display); font-size: 1.15rem">Inicio</a>
+          <a href="#catalogo" class="mobile-nav-link" data-route="catalogo" style="padding: 1rem 0; border-bottom: var(--border-hairline); font-family: var(--font-display); font-size: 1.15rem">Catálogo Plata .925</a>
+          <a href="#sets" class="mobile-nav-link" data-route="sets" style="padding: 1rem 0; border-bottom: var(--border-hairline); font-family: var(--font-display); font-size: 1.15rem">Arma tu Set</a>
+          <a href="#pedidos-especiales" class="mobile-nav-link" data-route="pedidos-especiales" style="padding: 1rem 0; border-bottom: var(--border-hairline); font-family: var(--font-display); font-size: 1.15rem">Pedidos Especiales Taxco</a>
+          <a href="#plata-925" class="mobile-nav-link" data-route="plata-925" style="padding: 1rem 0; border-bottom: var(--border-hairline); font-family: var(--font-display); font-size: 1.15rem">Verificación .925 y Cuidado</a>
+          <a href="#cuernavaca" class="mobile-nav-link" data-route="cuernavaca" style="padding: 1rem 0; border-bottom: var(--border-hairline); font-family: var(--font-display); font-size: 1.15rem">Cuernavaca y Testimonios</a>
         </nav>
         <div style="margin-top: 2rem; display: flex; flex-direction: column; gap: 0.75rem">
           <p class="eyebrow">Categorías rápidas</p>
@@ -1183,12 +1535,8 @@
         </div>
       </div>
       <div class="drawer__footer" style="display: flex; gap: 0.75rem">
-        <button type="button" id="m-clear-filters-btn" class="btn btn-secondary" style="flex: 1">
-          Limpiar
-        </button>
-        <button type="button" id="m-apply-filters-btn" class="btn btn-primary" style="flex: 1">
-          Ver piezas
-        </button>
+        <button type="button" id="m-clear-filters-btn" class="btn btn-secondary" style="flex: 1">Limpiar</button>
+        <button type="button" id="m-apply-filters-btn" class="btn btn-primary" style="flex: 1">Ver piezas</button>
       </div>
     </aside>
 

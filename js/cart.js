@@ -131,7 +131,7 @@ export function addToCart(product, selectedSize, qty = 1) {
   }
   isCheckoutView = false;
   saveCart();
-  updateHeaderBadges();
+  updateHeaderBadges(true);
   renderCartDrawer();
   trackEvent('AddToCart', {
     sku: product.id,
@@ -155,7 +155,7 @@ export function addMultipleToCart(productsList, label = 'Set curado') {
   });
   isCheckoutView = false;
   saveCart();
-  updateHeaderBadges();
+  updateHeaderBadges(true);
   renderCartDrawer();
   onShowToastCallback(`${label} agregado a tu bolsa.`);
 }
@@ -188,11 +188,11 @@ export function clearCartAfterOrder() {
   cartItems = [];
   isCheckoutView = false;
   saveCart();
-  updateHeaderBadges();
+  updateHeaderBadges(true);
   renderCartDrawer();
 }
 
-function updateHeaderBadges() {
+function updateHeaderBadges(pulseCart = false) {
   const cartBadge = document.getElementById('cart-count');
   const wishBadge = document.getElementById('wishlist-count');
   const snapshot = getCartSnapshot();
@@ -200,6 +200,11 @@ function updateHeaderBadges() {
   if (cartBadge) {
     cartBadge.textContent = String(snapshot.totalCount);
     cartBadge.hidden = snapshot.totalCount === 0;
+    if (pulseCart && snapshot.totalCount > 0) {
+      cartBadge.classList.remove('is-pulsing');
+      void cartBadge.offsetWidth;
+      cartBadge.classList.add('is-pulsing');
+    }
   }
   if (wishBadge) {
     wishBadge.textContent = String(wishlistIds.length);
@@ -242,7 +247,7 @@ export function renderCartDrawer() {
         <p style="font-size: var(--text-sm); color: var(--color-muted); max-width: 32ch;">
           Explora nuestras piezas en plata sólida Ley .925 o arma un set con envío local gratis en Cuernavaca.
         </p>
-        <a href="#catalogo" class="btn btn-primary" data-close-overlay>Explorar catálogo</a>
+        <button type="button" class="btn btn-primary" data-close-overlay data-route="catalogo">Explorar catálogo</button>
       </div>
     `;
     footerEl.innerHTML = '';

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   JOYERÍA PICASSO — PUNTO DE ENTRADA PRINCIPAL
+   JOYERÍA PICASSO — PUNTO DE ENTRADA PRINCIPAL, ROUTER DE VISTAS Y ANIMACIONES
    ========================================================================== */
 
 import { SITE_CONFIG, buildWhatsAppUrl } from './config.js';
@@ -11,6 +11,17 @@ import { initCustomOrdersForm } from './customOrders.js';
 import { initCrmClubForm } from './crmClub.js';
 
 let toastTimeoutId = null;
+let revealObserver = null;
+let activeView = 'inicio';
+
+const VALID_VIEWS = new Set([
+  'inicio',
+  'catalogo',
+  'sets',
+  'pedidos-especiales',
+  'plata-925',
+  'cuernavaca',
+]);
 
 function showToast(message, showBagAction = true) {
   const toast = document.getElementById('toast');
@@ -26,6 +37,214 @@ function showToast(message, showBagAction = true) {
   toastTimeoutId = setTimeout(() => {
     toast.classList.remove('is-visible');
   }, 4200);
+}
+
+function initPreloader() {
+  const preloader = document.getElementById('site-preloader');
+  if (!preloader) return;
+  const dismiss = () => {
+    preloader.classList.add('is-done');
+    setTimeout(() => preloader.remove(), 600);
+  };
+  setTimeout(dismiss, 520);
+}
+
+function initScrollProgress() {
+  const header = document.getElementById('site-header');
+  const progressWrap = document.getElementById('scroll-progress');
+  const bar = document.getElementById('scroll-progress-bar');
+
+  const update = () => {
+    const scrolled = window.scrollY > 12;
+    header?.classList.toggle('is-scrolled', scrolled);
+    progressWrap?.classList.toggle('is-pinned', scrolled);
+
+    if (bar) {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+      bar.style.width = `${pct}%`;
+    }
+  };
+
+  update();
+  window.addEventListener('scroll', update, { passive: true });
+}
+
+function refreshRevealsInActiveView() {
+  const activeSection = document.querySelector(`.view-section[data-view="${activeView}"]`);
+  if (!activeSection) return;
+
+  const elements = activeSection.querySelectorAll('[data-reveal]');
+  if (!('IntersectionObserver' in window)) {
+    elements.forEach((el) => el.classList.add('is-revealed'));
+    return;
+  }
+
+  if (!revealObserver) {
+    revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+    );
+  }
+
+  elements.forEach((el) => {
+    if (!el.classList.contains('is-revealed')) {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.92) {
+        requestAnimationFrame(() => el.classList.add('is-revealed'));
+      } else {
+        revealObserver.observe(el);
+      }
+    }
+  });
+}
+
+function initHeroShowcase() {
+  const container = document.getElementById('hero-showcase');
+  if (!container) return;
+
+  const slides = Array.from(container.querySelectorAll('.hero-slide'));
+  const dots = Array.from(container.querySelectorAll('.hero-dot'));
+  if (slides.length === 0) return;
+
+  let current = 0;
+  let timerId = null;
+
+  const goToSlide = (index) => {
+    current = (index + slides.length) % slides.length;
+    slides.forEach((s, i) => s.classList.toggle('is-active', i === current));
+    dots.forEach((d, i) => d.classList.toggle('is-active', i === current));
+  };
+
+  const startAuto = () => {
+    clearInterval(timerId);
+    timerId = setInterval(() => goToSlide(current + 1), 6500);
+  };
+
+  dots.forEach((dot) => {
+    dot.addEventListener('click', () => {
+      goToSlide(Number(dot.dataset.slideTarget || 0));
+      startAuto();
+    });
+  });
+
+  container.addEventListener('mouseenter', () => clearInterval(timerId));
+  container.addEventListener('mouseleave', startAuto);
+
+  // Parallax sutil con puntero en desktop
+  if (window.matchMedia('(hover: hover)').matches) {
+    container.addEventListener('mousemove', (e) => {
+      const rect = container.getBoundingClientRect();
+      const nx = (e.clientX - rect.left) / rect.width - 0.5;
+      const ny = (e.clientY - rect.top) / rect.height - 0.5;
+      const activeImg = slides[current]?.querySelector('.hero__img');
+      if (activeImg) {
+        activeImg.style.transform = `scale(1.04) translate3d(${(-nx * 12).toFixed(1)}px, ${(-ny * 10).toFixed(1)}px, 0)`;
+      }
+    });
+    container.addEventListener('mouseleave', () => {
+      slides.forEach((s) => {
+        const img = s.querySelector('.hero__img');
+        if (img) img.style.transform = '';
+      });
+    });
+  }
+
+  startAuto();
+}
+
+function initPandoraCategorySplit() {
+  const list = document.getElementById('pandora-cat-list');
+  const stage = document.getElementById('pandora-preview-stage');
+  const labelEl = document.getElementById('pandora-preview-label');
+  const ctaEl = document.getElementById('pandora-preview-cta');
+  if (!list || !stage) return;
+
+  const items = Array.from(list.querySelectorAll('.pandora-cat-item'));
+  const imgs = Array.from(stage.querySelectorAll('.pandora-preview__img'));
+
+  const activatePreview = (btn) => {
+    const idx = Number(btn.dataset.previewIndex || 0);
+    const cat = btn.dataset.categoryTrigger || 'huggies';
+    const name = btn.querySelector('.pandora-cat-item__name')?.textContent || 'Colección';
+
+    items.forEach((item) => item.classList.toggle('is-active', item === btn));
+    imgs.forEach((img, i) => img.classList.toggle('is-active', i === idx));
+
+    if (labelEl) labelEl.textContent = `${name} · Plata Ley .925`;
+    if (ctaEl) ctaEl.dataset.categoryTrigger = cat;
+  };
+
+  items.forEach((btn) => {
+    btn.addEventListener('mouseenter', () => activatePreview(btn));
+    btn.addEventListener('focus', () => activatePreview(btn));
+  });
+}
+
+function switchView(viewName, options = {}) {
+  const target = VALID_VIEWS.has(viewName) ? viewName : 'inicio';
+  activeView = target;
+
+  document.querySelectorAll('.view-section').forEach((sec) => {
+    const match = sec.dataset.view === target;
+    sec.hidden = !match;
+    sec.classList.toggle('is-active', match);
+  });
+
+  document.querySelectorAll('.header-nav__link[data-route]').forEach((link) => {
+    const isCurrent = link.dataset.route === target;
+    link.classList.toggle('is-active', isCurrent);
+    if (isCurrent) {
+      link.setAttribute('aria-current', 'page');
+    } else {
+      link.removeAttribute('aria-current');
+    }
+  });
+
+  if (!options.skipHashUpdate) {
+    const nextHash = target === 'inicio' ? '' : `#${target}`;
+    const searchPart = target === 'catalogo' ? window.location.search : '';
+    const nextUrl = `${window.location.pathname}${searchPart}${nextHash}`;
+    window.history.replaceState({}, '', nextUrl);
+  }
+
+  if (!options.skipScrollTop) {
+    window.scrollTo({ top: 0, behavior: options.instantScroll ? 'auto' : 'smooth' });
+  }
+
+  refreshRevealsInActiveView();
+}
+
+function resolveInitialRoute() {
+  const params = new URLSearchParams(window.location.search);
+  if (
+    params.has('categoria') ||
+    params.has('precio') ||
+    params.has('estilo') ||
+    params.has('disponibilidad') ||
+    params.has('orden')
+  ) {
+    return { view: 'catalogo', anchor: null };
+  }
+
+  const hash = window.location.hash.replace('#', '');
+  if (VALID_VIEWS.has(hash)) {
+    return { view: hash, anchor: null };
+  }
+  if (hash === 'testimonios') {
+    return { view: 'cuernavaca', anchor: 'testimonios' };
+  }
+  if (hash === 'club-fechas') {
+    return { view: 'inicio', anchor: 'club-fechas' };
+  }
+  return { view: 'inicio', anchor: null };
 }
 
 function setupOverlayManager() {
@@ -96,14 +315,7 @@ function setupOverlayManager() {
   return { openOverlay, closeAll };
 }
 
-function setupHeaderAndAnnouncement() {
-  const header = document.getElementById('site-header');
-  const onScroll = () => {
-    header?.classList.toggle('is-scrolled', window.scrollY > 12);
-  };
-  onScroll();
-  window.addEventListener('scroll', onScroll, { passive: true });
-
+function setupAnnouncement() {
   const textEl = document.getElementById('announcement-text');
   if (textEl && SITE_CONFIG.announcementMessages.length > 1) {
     let idx = 0;
@@ -148,12 +360,25 @@ function setupInteractiveEducation() {
 }
 
 async function bootstrap() {
-  setupHeaderAndAnnouncement();
+  initPreloader();
+  initScrollProgress();
+  setupAnnouncement();
   setupInteractiveEducation();
+  initHeroShowcase();
+  initPandoraCategorySplit();
   initCustomOrdersForm();
   initCrmClubForm();
 
   const { openOverlay, closeAll } = setupOverlayManager();
+
+  // Delegación global para botones/enlaces de cambio de sección
+  document.addEventListener('click', (e) => {
+    const routeEl = e.target.closest('[data-route]');
+    if (!routeEl) return;
+    e.preventDefault();
+    closeAll();
+    switchView(routeEl.dataset.route);
+  });
 
   // Enlace WhatsApp directo del footer desde config.js
   const footerWa = document.getElementById('footer-wa-link');
@@ -178,7 +403,7 @@ async function bootstrap() {
     products = await pRes.json();
     bundles = await bRes.json();
     reviews = await rRes.json();
-  } catch (err) {
+  } catch {
     const grid = document.getElementById('catalog-grid');
     if (grid) {
       grid.innerHTML =
@@ -237,6 +462,22 @@ async function bootstrap() {
   initCatalog(products, bundles, reviews, {
     onOpenProduct: openProductDetail,
     onCloseOverlays: closeAll,
+    onNavigateView: (view, opts) => switchView(view, opts),
+    onRefreshReveals: refreshRevealsInActiveView,
+  });
+
+  // Activar ruta inicial según URL
+  const initial = resolveInitialRoute();
+  switchView(initial.view, { skipHashUpdate: true, instantScroll: true });
+  if (initial.anchor) {
+    setTimeout(() => {
+      document.getElementById(initial.anchor)?.scrollIntoView({ behavior: 'smooth' });
+    }, 120);
+  }
+
+  window.addEventListener('hashchange', () => {
+    const next = resolveInitialRoute();
+    switchView(next.view, { skipHashUpdate: true });
   });
 
   // Controles de Header, Toast y Drawers
@@ -272,10 +513,6 @@ async function bootstrap() {
 
   document.getElementById('open-mobile-filters')?.addEventListener('click', (e) => {
     openOverlay(document.getElementById('mobile-filters-sheet'), e.currentTarget);
-  });
-
-  document.querySelectorAll('.mobile-nav-link').forEach((link) => {
-    link.addEventListener('click', closeAll);
   });
 
   document.querySelectorAll('[data-mobile-cat]').forEach((btn) => {

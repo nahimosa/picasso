@@ -2,10 +2,24 @@
    JOYERÍA PICASSO — SECCIONES DE PÁGINA PRINCIPAL Y FLUJOS
    ========================================================================== */
 
-/* 1. HERO EDITORIAL ASIMÉTRICO */
+/* 1. HERO EDITORIAL MULTI-SLIDE ESTILO PANDORA + ALTA JOYERÍA */
 .hero {
+  position: relative;
   background-color: var(--color-bone);
   border-bottom: var(--border-hairline);
+  overflow: hidden;
+}
+
+.hero-slides {
+  position: relative;
+}
+
+.hero-slide {
+  display: none;
+}
+
+.hero-slide.is-active {
+  display: block;
 }
 
 .hero__grid {
@@ -16,7 +30,7 @@
 @media (min-width: 1024px) {
   .hero__grid {
     grid-template-columns: 42% 58%;
-    min-height: 600px;
+    min-height: 620px;
   }
 }
 
@@ -32,7 +46,7 @@
   .hero__media {
     order: 2;
     aspect-ratio: auto;
-    min-height: 600px;
+    min-height: 620px;
     height: 100%;
     border-left: var(--border-hairline);
   }
@@ -50,6 +64,7 @@
   height: 100%;
   object-fit: cover;
   object-position: center;
+  will-change: transform;
 }
 
 .hero__content {
@@ -57,7 +72,7 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 2.5rem var(--gutter-mobile) 3rem;
+  padding: 2.25rem var(--gutter-mobile) 2.75rem;
   gap: var(--space-4);
 }
 
@@ -71,6 +86,332 @@
   .hero__content {
     order: 1;
     padding: 4rem 3rem 4rem max(var(--gutter-desktop), calc((100vw - var(--container-max)) / 2 + var(--gutter-desktop)));
+  }
+}
+
+.hero__controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem var(--gutter-mobile);
+  border-top: var(--border-hairline);
+  background-color: var(--color-ivory);
+}
+
+@media (min-width: 640px) {
+  .hero__controls {
+    padding-inline: var(--gutter-tablet);
+  }
+}
+
+@media (min-width: 1280px) {
+  .hero__controls {
+    padding-inline: max(var(--gutter-desktop), calc((100vw - var(--container-max)) / 2 + var(--gutter-desktop)));
+  }
+}
+
+.hero-dots {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.hero-dot {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 36px;
+  padding-inline: 0.25rem;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--color-muted);
+}
+
+.hero-dot__bar {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background-color: var(--color-beige);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-dot.is-active {
+  color: var(--color-burgundy);
+}
+
+.hero-dot.is-active .hero-dot__bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-burgundy);
+  transform-origin: left center;
+  animation: heroBarFill 6.5s linear forwards;
+}
+
+@keyframes heroBarFill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Barra de retorno en secciones secundarias */
+.section-breadcrumb {
+  background-color: var(--color-ivory);
+  border-bottom: var(--border-hairline);
+  padding-block: 0.75rem;
+}
+
+.section-breadcrumb__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: var(--text-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+/* PANDORA-STYLE SPLIT INTERACTIVO "COMPRA POR CATEGORÍA" EN INICIO */
+.pandora-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .pandora-split {
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: var(--space-8);
+  }
+}
+
+.pandora-cat-list {
+  display: flex;
+  flex-direction: column;
+  border-top: var(--border-hairline);
+}
+
+.pandora-cat-item {
+  display: grid;
+  grid-template-columns: 36px 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 1.05rem;
+  border-bottom: var(--border-hairline);
+  text-align: left;
+  transition: padding-left 260ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease;
+}
+
+.pandora-cat-item__num {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--color-muted);
+}
+
+.pandora-cat-item__name {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2vw, 1.55rem);
+  color: var(--color-ink);
+  transition: color 220ms ease;
+}
+
+.pandora-cat-item__arrow {
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), color 220ms ease;
+}
+
+.pandora-cat-item:hover,
+.pandora-cat-item.is-active {
+  padding-left: 0.65rem;
+  border-bottom-color: var(--color-burgundy);
+}
+
+.pandora-cat-item:hover .pandora-cat-item__name,
+.pandora-cat-item.is-active .pandora-cat-item__name {
+  color: var(--color-burgundy);
+}
+
+.pandora-cat-item:hover .pandora-cat-item__arrow,
+.pandora-cat-item.is-active .pandora-cat-item__arrow {
+  color: var(--color-burgundy);
+  transform: translateX(4px);
+}
+
+.pandora-preview {
+  position: relative;
+  border: var(--border-hairline);
+  background-color: var(--color-bone);
+  overflow: hidden;
+}
+
+.pandora-preview__stage {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
+
+@media (min-width: 1024px) {
+  .pandora-preview__stage {
+    aspect-ratio: 5 / 5.4;
+  }
+}
+
+.pandora-preview__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.04);
+  transition:
+    opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 640ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pandora-preview__img.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.pandora-preview__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.95rem 1.15rem;
+  border-top: var(--border-hairline);
+  background-color: var(--color-ivory);
+}
+
+/* LOOKBOOK GALERÍA EDITORIAL EN INICIO */
+.lookbook-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+@media (min-width: 768px) {
+  .lookbook-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .lookbook-grid {
+    gap: 24px;
+  }
+}
+
+.lookbook-tile {
+  position: relative;
+  border: var(--border-hairline);
+  background-color: var(--color-ivory);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  transition: border-color 240ms ease;
+}
+
+.lookbook-tile__media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background-color: var(--color-bone);
+}
+
+.lookbook-tile__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 640ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  .lookbook-tile:hover {
+    border-color: var(--color-burgundy);
+  }
+
+  .lookbook-tile:hover .lookbook-tile__img {
+    transform: scale(1.055);
+  }
+}
+
+.lookbook-tile__caption {
+  padding: 0.85rem 1rem;
+  border-top: var(--border-hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  background-color: var(--color-ivory);
+}
+
+.lookbook-tile__title {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  color: var(--color-ink);
+}
+
+.lookbook-tile__tag {
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-burgundy);
+  white-space: nowrap;
+}
+
+/* Separador editorial con sol giratorio sutil */
+.editorial-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  padding-block: 1.25rem;
+  background-color: var(--color-bone);
+  border-bottom: var(--border-hairline);
+}
+
+.editorial-divider__line {
+  height: 1px;
+  flex: 1;
+  max-width: 240px;
+  background-color: var(--color-beige);
+}
+
+/* Mosaico dual editorial para Inicio */
+.campaign-duo {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.campaign-duo img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border: var(--border-hairline);
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  .campaign-duo img:hover {
+    transform: scale(1.025);
   }
 }
 

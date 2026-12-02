@@ -21,6 +21,8 @@ const state = {
 
 let onOpenProductModal = () => {};
 let onCloseOverlays = () => {};
+let onNavigateView = () => {};
+let onRefreshReveals = () => {};
 
 function readFiltersFromUrl() {
   const params = new URLSearchParams(window.location.search);
@@ -56,7 +58,8 @@ function syncUrlParams() {
   });
 
   const queryString = params.toString();
-  const nextUrl = `${window.location.pathname}${queryString ? `?${queryString}` : ''}${window.location.hash}`;
+  const currentHash = window.location.hash || (queryString ? '#catalogo' : '');
+  const nextUrl = `${window.location.pathname}${queryString ? `?${queryString}` : ''}${currentHash}`;
   window.history.replaceState({}, '', nextUrl);
 }
 
@@ -143,14 +146,15 @@ function syncControlsUI() {
   if (clearBtn) clearBtn.hidden = !hasActiveFilter;
 }
 
-function createProductCardMarkup(prod) {
+function createProductCardMarkup(prod, index = 0) {
   const isOrder = prod.stock === 0 || prod.availabilityType === 'made_to_order';
   const wishActive = isWishlisted(prod.id);
   const statusText = isOrder ? 'Bajo pedido (Taxco · Anticipo 50%)' : 'Disponible';
   const availabilitySummary = isOrder ? 'Bajo pedido 50%' : 'Disponible';
+  const delayMs = (index % 4) * 65;
 
   return `
-    <article class="product-card" data-sku="${prod.id}">
+    <article class="product-card" data-sku="${prod.id}" data-reveal style="--reveal-delay: ${delayMs}ms">
       <div class="product-card__media">
         <div class="product-card__top-bar">
           <span class="product-card__status ${isOrder ? 'product-card__status--order' : ''}">
@@ -245,8 +249,9 @@ export function renderCatalogGrid() {
   }
 
   grid.className = 'catalog-grid';
-  grid.innerHTML = list.map(createProductCardMarkup).join('');
+  grid.innerHTML = list.map((prod, idx) => createProductCardMarkup(prod, idx)).join('');
   bindCardEvents(grid);
+  onRefreshReveals();
 }
 
 function bindCardEvents(container) {
@@ -268,6 +273,9 @@ function bindCardEvents(container) {
     btn.addEventListener('click', () => {
       const added = toggleWishlist(btn.dataset.wishToggle);
       btn.classList.toggle('is-active', added);
+      btn.classList.remove('is-popping');
+      void btn.offsetWidth;
+      btn.classList.add('is-popping');
     });
   });
 }
@@ -285,6 +293,7 @@ export function resetFilters() {
 
 export function setCategoryAndScroll(category) {
   state.filters.category = category;
+  onNavigateView('catalogo', { skipScrollTop: true });
   renderCatalogGrid();
   document.getElementById('catalogo')?.scrollIntoView({ behavior: 'smooth' });
 }
@@ -493,6 +502,8 @@ export function initCatalog(products, bundles, reviews, callbacks = {}) {
   state.reviews = reviews;
   onOpenProductModal = callbacks.onOpenProduct || (() => {});
   onCloseOverlays = callbacks.onCloseOverlays || (() => {});
+  onNavigateView = callbacks.onNavigateView || (() => {});
+  onRefreshReveals = callbacks.onRefreshReveals || (() => {});
 
   readFiltersFromUrl();
   renderCatalogGrid();
